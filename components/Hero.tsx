@@ -27,16 +27,16 @@ export default function Hero() {
           </span>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
-            محله‌ی خود را
+            محله‌ات
             <span className="bg-linear-to-l from-brand-600 to-accent-500 bg-clip-text text-transparent">
               {" "}
-              کشف کنید
+              آشنا تر از همیشه
             </span>
           </h1>
 
           <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-500 sm:text-lg">
-            پلتفرمی امن برای همسایگان جهت معامله، مشاوره محلی، اطلاع از
-            اخبار و ارتباط با همسایه‌ها.
+            پلتفرمی امن برای همسایگان جهت معامله، مشاوره محلی، اطلاع از اخبار و
+            ارتباط با همسایه‌ها.
           </p>
 
           {/* فرم ایمیل */}

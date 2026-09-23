@@ -32,7 +32,7 @@ export default function Features() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl">
-            چرا <span className="text-brand-600">همسایه‌یار</span>؟
+            چرا <span className="text-brand-600">کوی یار</span>؟
           </h2>
           <p className="mt-3 text-ink-500">
             ابزارهایی ساده ولی قدرتمند برای ساختن محله‌ای بهتر

@@ -13,7 +13,7 @@ export default function Header() {
             هـ
           </div>
           <span className="hidden text-lg font-bold text-ink-900 sm:inline">
-            همسایه‌یار
+            کوی یار
           </span>
         </Link>
 

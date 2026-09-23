@@ -21,7 +21,7 @@ const dana = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "همسایه‌یار — کشف محله‌ی شما",
+  title: "کوی یار — محله‌ات، آشنا تر از همیشه",
   description:
     "پلتفرمی امن برای همسایگان جهت معامله، مشاوره محلی و اطلاع از اخبار محله",
 };

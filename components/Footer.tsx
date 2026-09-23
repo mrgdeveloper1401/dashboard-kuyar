@@ -16,7 +16,7 @@ export default function Footer() {
               <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 font-bold text-white">
                 هـ
               </div>
-              <span className="font-bold text-ink-900">همسایه‌یار</span>
+              <span className="font-bold text-ink-900">کوی یار</span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-ink-500">
               پلتفرم اجتماعی همسایگان برای ارتباط، معامله و کشف محله.
@@ -44,7 +44,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-ink-100 pt-6 sm:flex-row">
           <p className="text-xs text-ink-500">
-            © ۱۴۰۳ همسایه‌یار — تمامی حقوق محفوظ است.
+            © ۱۴۰۳ کوی یار — تمامی حقوق محفوظ است.
           </p>
           <div className="flex gap-4 text-xs text-ink-500">
             <a href="#" className="hover:text-brand-600">
