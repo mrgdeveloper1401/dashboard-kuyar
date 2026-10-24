@@ -1,6 +1,7 @@
 // app/layout.tsx
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Providers } from "./providers";
 import "./globals.css";
 
 const dana = localFont({
@@ -34,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" className={dana.className}>
       <body className="min-h-screen bg-ink-100 text-ink-900 font-sans antialiased">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

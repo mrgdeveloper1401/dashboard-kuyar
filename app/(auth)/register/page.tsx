@@ -4,27 +4,30 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Phone, ArrowLeft, ShieldCheck, ArrowRight } from "lucide-react";
+import {
+  Phone,
+  ArrowLeft,
+  ArrowRight,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 
+import { AuthShell } from "@/app/components/auth/auth-shell";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { FormField } from "@/app/components/ui/form-field";
 import { OtpInput } from "@/app/components/ui/otp-input";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/app/components/ui/card";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
+// import { useAuth } from "@/app/lib/auth-context";
 
 type Step = "phone" | "otp";
 
 export default function RegisterPage() {
   const router = useRouter();
+  // const { loginWithTokens } = useAuth();
+
   const [step, setStep] = React.useState<Step>("phone");
   const [phone, setPhone] = React.useState("");
   const [code, setCode] = React.useState("");
@@ -32,14 +35,13 @@ export default function RegisterPage() {
   const [loading, setLoading] = React.useState(false);
   const [cooldown, setCooldown] = React.useState(0);
 
-  // countdown
   React.useEffect(() => {
     if (cooldown <= 0) return;
     const t = setInterval(() => setCooldown((c) => c - 1), 1000);
     return () => clearInterval(t);
   }, [cooldown]);
 
-  const sendOtp = async (e?: React.FormEvent) => {
+  const sendOtp = async (e?: React.SubmitEvent) => {
     e?.preventDefault();
     setError(null);
     if (!/^09\d{9}$/.test(phone)) {
@@ -71,8 +73,7 @@ export default function RegisterPage() {
         phone: normalizePhone(phone),
         code: c,
       });
-      localStorage.setItem("access_token", res.access);
-      localStorage.setItem("refresh", res.refresh);
+      // loginWithTokens(res);
       router.push("/dashboard");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "خطای شبکه");
@@ -82,119 +83,128 @@ export default function RegisterPage() {
   };
 
   return (
-    <Card className="shadow-lg border-ink-200/70">
-      <CardHeader className="text-center">
-        <CardTitle className="text-2xl">
-          {step === "phone" ? "ثبت‌نام" : "تأیید شماره"}
-        </CardTitle>
-        <CardDescription>
-          {step === "phone"
-            ? "شماره موبایلت رو وارد کن تا کد تأیید برات ارسال بشه"
-            : `کد ۶ رقمی به ${phone} ارسال شد`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        {step === "phone" ? (
-          <form onSubmit={sendOtp} className="space-y-4">
-            <FormField label="شماره موبایل" required>
-              <Input
-                type="tel"
-                inputMode="numeric"
-                placeholder="09xxxxxxxxx"
-                value={phone}
-                onChange={(e) =>
-                  setPhone(e.target.value.replace(/\D/g, "").slice(0, 11))
-                }
-                icon={<Phone className="size-4" />}
-                dir="ltr"
-                error={!!error}
-              />
-            </FormField>
-
-            {error && (
-              <div className="rounded-lg bg-danger/10 text-danger text-sm px-3 py-2">
-                {error}
-              </div>
-            )}
-
-            <Button
-              type="submit"
-              fullWidth
-              size="lg"
-              loading={loading}
-              className="mt-2"
+    <AuthShell
+      title={step === "phone" ? "ثبت‌نام در کوی یار" : "تأیید شماره موبایل"}
+      description={
+        step === "phone"
+          ? "شماره موبایلت رو وارد کن تا کد تأیید برات ارسال بشه"
+          : `کد ۶ رقمی به ${phone} ارسال شد`
+      }
+      badge={
+        step === "otp" ? (
+          <span className="size-16 rounded-full bg-brand-100 text-brand-600 grid place-items-center">
+            <Smartphone className="size-8" />
+          </span>
+        ) : undefined
+      }
+      footer={
+        step === "phone" ? (
+          <>
+            قبلاً ثبت‌نام کردی؟{" "}
+            <Link
+              href="/login"
+              className="text-brand-600 hover:text-brand-700 font-semibold"
             >
-              دریافت کد تأیید
-              <ArrowLeft className="size-4" />
-            </Button>
-
-            <p className="text-center text-sm text-ink-500 pt-2">
-              قبلاً ثبت‌نام کردی؟{" "}
-              <Link
-                href="/login"
-                className="text-brand-600 hover:text-brand-700 font-semibold"
-              >
-                وارد شو
-              </Link>
-            </p>
-          </form>
-        ) : (
-          <div className="space-y-5">
-            <div className="flex items-center justify-center">
-              <span className="size-14 rounded-full bg-brand-100 text-brand-600 grid place-items-center">
-                <ShieldCheck className="size-7" />
-              </span>
-            </div>
-
-            <OtpInput
-              value={code}
-              onChange={setCode}
-              onComplete={verify}
+              وارد شو
+            </Link>
+          </>
+        ) : undefined
+      }
+    >
+      {step === "phone" ? (
+        <form onSubmit={sendOtp} className="space-y-4">
+          <FormField label="شماره موبایل" required>
+            <Input
+              type="tel"
+              inputMode="numeric"
+              placeholder="09xxxxxxxxx"
+              value={phone}
+              onChange={(e) =>
+                setPhone(e.target.value.replace(/\D/g, "").slice(0, 11))
+              }
+              icon={<Phone className="size-4" />}
+              dir="ltr"
               error={!!error}
-              disabled={loading}
             />
+          </FormField>
 
-            {error && (
-              <div className="rounded-lg bg-danger/10 text-danger text-sm px-3 py-2 text-center">
-                {error}
-              </div>
-            )}
-
-            <Button
-              onClick={() => verify()}
-              fullWidth
-              size="lg"
-              loading={loading}
-            >
-              تأیید و ادامه
-            </Button>
-
-            <div className="flex items-center justify-between text-sm">
-              <button
-                type="button"
-                onClick={() => {
-                  setStep("phone");
-                  setCode("");
-                  setError(null);
-                }}
-                className="text-ink-500 hover:text-ink-700 inline-flex items-center gap-1"
-              >
-                <ArrowRight className="size-4" />
-                تغییر شماره
-              </button>
-
-              <button
-                type="button"
-                disabled={cooldown > 0 || loading}
-                onClick={() => sendOtp()}
-                className="text-brand-600 hover:text-brand-700 font-medium disabled:text-ink-400 disabled:cursor-not-allowed"
-              >
-                {cooldown > 0 ? `ارسال مجدد (${cooldown}s)` : "ارسال مجدد کد"}
-              </button>
+          {error && (
+            <div className="rounded-lg bg-danger/10 text-danger text-sm px-3 py-2">
+              {error}
             </div>
+          )}
+
+          <Button
+            type="submit"
+            fullWidth
+            size="lg"
+            loading={loading}
+            className="mt-2"
+          >
+            دریافت کد تأیید
+            <ArrowLeft className="size-4" />
+          </Button>
+        </form>
+      ) : (
+        <div className="space-y-5">
+          <OtpInput
+            value={code}
+            onChange={setCode}
+            onComplete={verify}
+            error={!!error}
+            disabled={loading}
+          />
+
+          {error && (
+            <div className="rounded-lg bg-danger/10 text-danger text-sm px-3 py-2 text-center">
+              {error}
+            </div>
+          )}
+
+          <Button
+            onClick={() => verify()}
+            fullWidth
+            size="lg"
+            loading={loading}
+          >
+            تأیید و ادامه
+          </Button>
+
+          <div className="flex items-center justify-between text-sm pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setStep("phone");
+                setCode("");
+                setError(null);
+              }}
+              className="text-ink-500 hover:text-ink-700 inline-flex items-center gap-1"
+            >
+              <ArrowRight className="size-4" />
+              تغییر شماره
+            </button>
+
+            <button
+              type="button"
+              disabled={cooldown > 0 || loading}
+              onClick={() => sendOtp()}
+              className="text-brand-600 hover:text-brand-700 font-medium disabled:text-ink-400 disabled:cursor-not-allowed"
+            >
+              {cooldown > 0
+                ? `ارسال مجدد (${cooldown}s)`
+                : "ارسال مجدد کد"}
+            </button>
           </div>
-        )}
-      </CardContent>
-    </Card>
+
+          <div className="rounded-lg bg-brand-50 border border-brand-100 text-ink-600 text-xs p-3 flex items-start gap-2">
+            <ShieldCheck className="size-4 text-brand-600 shrink-0 mt-0.5" />
+            <span>
+              کد تأیید برای امنیت حساب شما ارسال شده. هرگز کد را با کسی به
+              اشتراک نگذارید.
+            </span>
+          </div>
+        </div>
+      )}
+    </AuthShell>
   );
 }

@@ -43,7 +43,8 @@
   --color-info: #3a7ca5;
 
   /* ─── Fonts ─── */
-  --font-sans: var(--font-dana), "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-sans:
+    var(--font-dana), "Vazirmatn", system-ui, -apple-system, sans-serif;
   --font-display: var(--font-estedad), "Vazirmatn", sans-serif;
 
   /* ─── Radius ─── */
@@ -121,4 +122,29 @@ h3 {
 ::selection {
   background: var(--color-brand-200);
   color: var(--color-brand-900);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-300);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-400);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
 }

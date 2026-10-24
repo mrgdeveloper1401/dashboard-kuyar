@@ -3,25 +3,34 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Phone, Lock, ArrowLeft } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Phone, ArrowLeft } from "lucide-react";
 
+import { AuthShell } from "@/app/components/auth/auth-shell";
 import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
+import { PasswordInput } from "@/app/components/ui/password-input";
 import { FormField } from "@/app/components/ui/form-field";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/app/components/ui/card";
+import { Spinner } from "@/app/components/ui/spinner";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
+// import { useAuth } from "@/app/lib/auth-context";
 
 export default function LoginPage() {
+  return (
+    <React.Suspense fallback={<div className="min-h-screen grid place-items-center"><Spinner className="size-10" /></div>}>
+      <LoginForm />
+    </React.Suspense>
+  );
+}
+
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const next = searchParams.get("next") || "/dashboard";
+  // const { loginWithTokens } = useAuth();
+
   const [phone, setPhone] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [errors, setErrors] = React.useState<{
@@ -50,10 +59,8 @@ export default function LoginPage() {
         phone: normalizePhone(phone),
         password,
       });
-      // TODO: store tokens (localStorage / cookies / context)
-      localStorage.setItem("access_token", res.access);
-      localStorage.setItem("refresh", res.refresh);
-      router.push("/dashboard");
+      // loginWithTokens(res);
+      router.push(next);
     } catch (err) {
       if (err instanceof ApiError) {
         setErrors({ general: err.message });
@@ -66,80 +73,72 @@ export default function LoginPage() {
   };
 
   return (
-    <Card className="shadow-lg border-ink-200/70">
-      <CardHeader className="text-center">
-        <CardTitle className="text-2xl">ورود به حساب</CardTitle>
-        <CardDescription>
-          برای ادامه، شماره موبایل و رمز عبورت رو وارد کن
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={submit} className="space-y-4">
-          <FormField label="شماره موبایل" error={errors.phone} required>
-            <Input
-              type="tel"
-              inputMode="numeric"
-              placeholder="09xxxxxxxxx"
-              value={phone}
-              onChange={(e) =>
-                setPhone(e.target.value.replace(/\D/g, "").slice(0, 11))
-              }
-              error={!!errors.phone}
-              icon={<Phone className="size-4" />}
-              dir="ltr"
-              className="text-right"
-            />
-          </FormField>
-
-          <FormField label="رمز عبور" error={errors.password} required>
-            <Input
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              error={!!errors.password}
-              icon={<Lock className="size-4" />}
-              dir="ltr"
-            />
-          </FormField>
-
-          <div className="flex items-center justify-between text-sm">
-            <Link
-              href="/forgot-password"
-              className="text-brand-600 hover:text-brand-700 font-medium"
-            >
-              رمز عبور را فراموش کرده‌اید؟
-            </Link>
-          </div>
-
-          {errors.general && (
-            <div className="rounded-lg bg-danger/10 text-danger text-sm px-3 py-2">
-              {errors.general}
-            </div>
-          )}
-
-          <Button
-            type="submit"
-            fullWidth
-            size="lg"
-            loading={loading}
-            className="mt-2"
+    <AuthShell
+      title="ورود به حساب"
+      description="برای ادامه، شماره موبایل و رمز عبورت رو وارد کن"
+      footer={
+        <>
+          حساب نداری؟{" "}
+          <Link
+            href="/register"
+            className="text-brand-600 hover:text-brand-700 font-semibold"
           >
-            ورود
-            <ArrowLeft className="size-4" />
-          </Button>
+            ثبت‌نام کن
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={submit} className="space-y-4">
+        <FormField label="شماره موبایل" error={errors.phone} required>
+          <Input
+            type="tel"
+            inputMode="numeric"
+            placeholder="09xxxxxxxxx"
+            value={phone}
+            onChange={(e) =>
+              setPhone(e.target.value.replace(/\D/g, "").slice(0, 11))
+            }
+            error={!!errors.phone}
+            icon={<Phone className="size-4" />}
+            dir="ltr"
+          />
+        </FormField>
 
-          <p className="text-center text-sm text-ink-500 pt-2">
-            حساب نداری؟{" "}
-            <Link
-              href="/register"
-              className="text-brand-600 hover:text-brand-700 font-semibold"
-            >
-              ثبت‌نام کن
-            </Link>
-          </p>
-        </form>
-      </CardContent>
-    </Card>
+        <FormField label="رمز عبور" error={errors.password} required>
+          <PasswordInput
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={!!errors.password}
+          />
+        </FormField>
+
+        <div className="flex items-center justify-end">
+          <Link
+            href="/forgot-password"
+            className="text-sm text-brand-600 hover:text-brand-700 font-medium"
+          >
+            رمز عبور را فراموش کرده‌اید؟
+          </Link>
+        </div>
+
+        {errors.general && (
+          <div className="rounded-lg bg-danger/10 text-danger text-sm px-3 py-2">
+            {errors.general}
+          </div>
+        )}
+
+        <Button
+          type="submit"
+          fullWidth
+          size="lg"
+          loading={loading}
+          className="mt-2"
+        >
+          ورود
+          <ArrowLeft className="size-4" />
+        </Button>
+      </form>
+    </AuthShell>
   );
 }
