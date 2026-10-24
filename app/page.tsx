@@ -1,20 +1,26 @@
 // app/page.tsx
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Features from "@/components/Features";
-import CtaBanner from "@/components/CtaBanner";
-import Footer from "@/components/Footer";
+import { Hero } from "@/app/components/sections/hero";
+import { StatsBar } from "@/app/components/sections/stats-bar";
+import { Features } from "@/app/components/sections/features";
+import { HowItWorks } from "@/app/components/sections/how-it-works";
+import { Testimonials } from "@/app/components/sections/testimonials";
+import { FinalCta } from "@/app/components/sections/final-cta";
+import SiteHeader from "./components/sections/site-header";
+import { SiteFooter } from "./components/sections/site-footer";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <Header />
+      <SiteHeader />
       <main>
         <Hero />
+        <StatsBar />
         <Features />
-        <CtaBanner />
+        <HowItWorks />
+        <Testimonials />
+        <FinalCta />
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   );
 }

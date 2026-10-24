@@ -2,29 +2,123 @@
 @import "tailwindcss";
 
 @theme {
-  /* پالت رنگی جدید - بنفش/نیلی به جای سبز Nextdoor */
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-200: #ddd6fe;
-  --color-brand-300: #c4b5fd;
-  --color-brand-400: #a78bfa;
-  --color-brand-500: #8b5cf6; /* رنگ اصلی برند */
-  --color-brand-600: #7c3aed;
-  --color-brand-700: #6d28d9;
-  --color-brand-800: #5b21b6;
-  --color-brand-900: #4c1d95;
+  /* ─── Brand — سبز محله‌ای ─── */
+  --color-brand-50: #f1f7f2;
+  --color-brand-100: #dcebe0;
+  --color-brand-200: #bcd8c4;
+  --color-brand-300: #8ebd9c;
+  --color-brand-400: #5c9a70;
+  --color-brand-500: #3d7a53;
+  --color-brand-600: #2f6142;
+  --color-brand-700: #274e36;
+  --color-brand-800: #213f2d;
+  --color-brand-900: #1b3426;
 
-  /* رنگ تاکیدی (accent) - صورتی/مرجانی */
-  --color-accent-400: #fb7185;
-  --color-accent-500: #f43f5e;
-  --color-accent-600: #e11d48;
+  /* ─── Accent — کهربایی (CTA) ─── */
+  --color-accent-50: #fdf8ec;
+  --color-accent-100: #f9edcb;
+  --color-accent-200: #f4dc94;
+  --color-accent-300: #efc95d;
+  --color-accent-400: #f2c14e;
+  --color-accent-500: #e8a93a;
+  --color-accent-600: #cf8f22;
+  --color-accent-700: #a86f18;
 
-  /* رنگ‌های خنثی */
-  --color-ink-900: #0f172a;
-  --color-ink-700: #334155;
-  --color-ink-500: #64748b;
-  --color-ink-300: #cbd5e1;
-  --color-ink-100: #f1f5f9;
+  /* ─── Neutral — کرم/خاکستری گرم ─── */
+  --color-ink-50: #faf8f3;
+  --color-ink-100: #f4f1ea;
+  --color-ink-200: #e6e1d6;
+  --color-ink-300: #cbd5c4;
+  --color-ink-400: #9aa89c;
+  --color-ink-500: #6b7a70;
+  --color-ink-600: #4f5c53;
+  --color-ink-700: #3b4a40;
+  --color-ink-800: #2a362e;
+  --color-ink-900: #1f2a23;
 
-  --font-sans: var(--font-dana), system-ui, -apple-system, sans-serif;
+  /* ─── Semantic ─── */
+  --color-success: #3d7a53;
+  --color-warning: #e8a93a;
+  --color-danger: #c0453c;
+  --color-info: #3a7ca5;
+
+  /* ─── Fonts ─── */
+  --font-sans: var(--font-dana), "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-estedad), "Vazirmatn", sans-serif;
+
+  /* ─── Radius ─── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ─── Shadows ─── */
+  --shadow-sm: 0 1px 2px rgba(31, 42, 35, 0.06);
+  --shadow-md: 0 4px 16px rgba(31, 42, 35, 0.08);
+  --shadow-lg: 0 12px 32px rgba(31, 42, 35, 0.12);
+}
+
+/* ─── Base ─── */
+:root {
+  --bg: #faf8f3;
+  --surface: #ffffff;
+  --surface-2: #f4f1ea;
+  --border: #e6e1d6;
+  --text-strong: #1f2a23;
+  --text: #3b4a40;
+  --text-muted: #6b7a70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+}
+h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+}
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ─── Focus ring (دسترسی‌پذیری) ─── */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-brand-900);
 }

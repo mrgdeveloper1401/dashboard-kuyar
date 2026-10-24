@@ -1,9 +1,12 @@
-// components/Header.tsx
+// components/sections/site-header.tsx
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
+  const router = useRouter();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-ink-300/40 bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -47,10 +50,16 @@ export default function Header() {
 
         {/* دکمه‌ها */}
         <div className="flex items-center gap-2">
-          <button className="hidden rounded-full px-4 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 sm:block">
+          <button
+            onClick={() => router.push("/login")}
+            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 sm:block"
+          >
             ورود
           </button>
-          <button className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">
+          <button
+            onClick={() => router.push("/register")}
+            className="rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+          >
             ثبت‌نام
           </button>
         </div>
