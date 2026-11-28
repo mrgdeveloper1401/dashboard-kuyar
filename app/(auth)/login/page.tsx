@@ -15,7 +15,6 @@ import { Spinner } from "@/app/components/ui/spinner";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
-// import { useAuth } from "@/app/lib/auth-context";
 
 export default function LoginPage() {
   return (
@@ -29,7 +28,6 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/dashboard";
-  // const { loginWithTokens } = useAuth();
 
   const [phone, setPhone] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -55,18 +53,11 @@ function LoginForm() {
 
     setLoading(true);
     try {
-      const res = await authApi.login({
-        phone: normalizePhone(phone),
-        password,
-      });
-      // loginWithTokens(res);
+      await authApi.login({ phone: normalizePhone(phone), password });
       router.push(next);
     } catch (err) {
-      if (err instanceof ApiError) {
-        setErrors({ general: err.message });
-      } else {
-        setErrors({ general: "خطای شبکه. لطفاً دوباره تلاش کنید." });
-      }
+      if (err instanceof ApiError) setErrors({ general: err.message });
+      else setErrors({ general: "خطای شبکه. لطفاً دوباره تلاش کنید." });
     } finally {
       setLoading(false);
     }
@@ -81,7 +72,7 @@ function LoginForm() {
           حساب نداری؟{" "}
           <Link
             href="/register"
-            className="text-brand-600 hover:text-brand-700 font-semibold"
+            className="text-brand-600 hover:text-zing-600 font-semibold"
           >
             ثبت‌نام کن
           </Link>
@@ -116,7 +107,7 @@ function LoginForm() {
         <div className="flex items-center justify-end">
           <Link
             href="/forgot-password"
-            className="text-sm text-brand-600 hover:text-brand-700 font-medium"
+            className="text-sm text-brand-600 hover:text-zing-600 font-medium"
           >
             رمز عبور را فراموش کرده‌اید؟
           </Link>
@@ -133,7 +124,7 @@ function LoginForm() {
           fullWidth
           size="lg"
           loading={loading}
-          className="mt-2"
+          className="mt-2 bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
         >
           ورود
           <ArrowLeft className="size-4" />

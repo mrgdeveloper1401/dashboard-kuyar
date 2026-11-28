@@ -32,7 +32,11 @@ export default function Error({
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button onClick={reset} size="lg">
+          <Button
+            onClick={reset}
+            size="lg"
+            className="bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing"
+          >
             <RefreshCw className="size-4" />
             تلاش مجدد
           </Button>

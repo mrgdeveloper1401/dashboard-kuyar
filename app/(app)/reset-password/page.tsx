@@ -66,9 +66,10 @@ export default function ResetPasswordPage() {
   if (done) {
     return (
       <div className="max-w-md mx-auto">
-        <Card className="text-center">
+        <Card className="text-center overflow-hidden">
+          <div className="h-1 bg-gradient-to-l from-zing-300 via-zing-400 to-brand-400" />
           <CardContent className="py-10 space-y-4">
-            <div className="mx-auto size-16 rounded-full bg-success/10 text-success grid place-items-center">
+            <div className="mx-auto size-16 rounded-full bg-zing-200 text-brand-800 grid place-items-center ring-1 ring-zing-400/50">
               <CheckCircle2 className="size-9" />
             </div>
             <h2 className="text-2xl font-bold text-ink-900">
@@ -80,7 +81,7 @@ export default function ResetPasswordPage() {
             <Button
               fullWidth
               size="lg"
-              className="mt-2"
+              className="mt-2 bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
               onClick={() => router.push("/dashboard")}
             >
               بازگشت به پنل
@@ -94,7 +95,7 @@ export default function ResetPasswordPage() {
   return (
     <div className="max-w-md mx-auto space-y-6">
       <div className="text-center">
-        <div className="mx-auto size-14 rounded-full bg-brand-100 text-brand-600 grid place-items-center mb-3">
+        <div className="mx-auto size-14 rounded-full bg-zing-200 text-brand-800 grid place-items-center mb-3 ring-1 ring-zing-400/50">
           <KeyRound className="size-7" />
         </div>
         <h1 className="text-2xl font-bold text-ink-900">تغییر رمز عبور</h1>
@@ -142,7 +143,13 @@ export default function ResetPasswordPage() {
               </div>
             )}
 
-            <Button type="submit" fullWidth size="lg" loading={loading}>
+            <Button
+              type="submit"
+              fullWidth
+              size="lg"
+              loading={loading}
+              className="bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
+            >
               تغییر رمز عبور
             </Button>
           </form>

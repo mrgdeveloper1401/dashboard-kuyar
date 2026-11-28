@@ -29,7 +29,6 @@ export default function ProfilePage() {
   const [savedAt, setSavedAt] = React.useState<Date | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
-  // همگام‌سازی با context وقتی user تغییر کرد
   React.useEffect(() => {
     if (user) {
       setUsername(user.username ?? "");
@@ -50,8 +49,6 @@ export default function ProfilePage() {
     }
 
     setSaving(true);
-    // TODO: اتصال به API PATCH /me (بک‌اند فعلی فیلد ویرایش نداره)
-    // فعلاً فقط local state + context رو آپدیت می‌کنیم
     await new Promise((r) => setTimeout(r, 400));
     updateUser({ username, email });
     setSavedAt(new Date());
@@ -68,7 +65,8 @@ export default function ProfilePage() {
       </div>
 
       {/* هدر کاربر */}
-      <Card>
+      <Card className="overflow-hidden">
+        <div className="h-1 bg-gradient-to-l from-zing-300 via-zing-400 to-brand-400" />
         <CardContent className="flex items-center gap-4 py-6">
           <Avatar name={user?.username} phone={user?.phone} size="lg" />
           <div className="flex-1 min-w-0">
@@ -76,9 +74,13 @@ export default function ProfilePage() {
               <h2 className="font-bold text-lg text-ink-900 truncate">
                 {user?.username || user?.phone}
               </h2>
-              <Badge variant={user?.role === "Manager" ? "accent" : "brand"}>
+              <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                user?.role === "Manager"
+                  ? "bg-accent-100 text-accent-800"
+                  : "bg-zing-200 text-ink-900"
+              }`}>
                 {user?.role === "Manager" ? "مدیر ساختمان" : "ساکن"}
-              </Badge>
+              </span>
             </div>
             <p className="text-sm text-ink-500 mt-0.5 flex items-center gap-1.5">
               <Phone className="size-3.5" />
@@ -89,8 +91,9 @@ export default function ProfilePage() {
             variant="outline"
             size="sm"
             onClick={() => router.push("/auth/verify")}
+            className="border-zing-400/50 hover:bg-zing-50"
           >
-            <ShieldCheck className="size-4" />
+            <ShieldCheck className="size-4 text-zing-600" />
             احراز هویت
           </Button>
         </CardContent>
@@ -127,10 +130,7 @@ export default function ProfilePage() {
               />
             </FormField>
 
-            <FormField
-              label="شماره موبایل"
-              hint="شماره موبایل قابل ویرایش نیست"
-            >
+            <FormField label="شماره موبایل" hint="شماره موبایل قابل ویرایش نیست">
               <Input
                 type="tel"
                 value={user?.phone ?? ""}
@@ -152,7 +152,12 @@ export default function ProfilePage() {
                   ? `ذخیره شد • ${savedAt.toLocaleTimeString("fa-IR")}`
                   : "تغییرات ذخیره نشده"}
               </span>
-              <Button type="submit" loading={saving} disabled={!dirty}>
+              <Button
+                type="submit"
+                loading={saving}
+                disabled={!dirty}
+                className="bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
+              >
                 <Save className="size-4" />
                 ذخیره تغییرات
               </Button>

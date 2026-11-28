@@ -42,20 +42,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // React.useEffect(() => {
-  //   if (!loading && !isAuthenticated) {
-  //     router.replace(`/login?next=${encodeURIComponent(pathname)}`);
-  //   }
-  // }, [loading, isAuthenticated, router, pathname]);
-
-  // if (loading || !isAuthenticated) {
-  //   return (
-  //     <div className="min-h-screen grid place-items-center bg-ink-50">
-  //       <Spinner className="size-10" />
-  //     </div>
-  //   );
-  // }
-
   const isManager = user?.role === "Manager";
 
   return (
@@ -64,11 +50,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <header className="bg-surface border-b border-ink-200 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto h-16 px-4 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-2 shrink-0"
-          >
-            <span className="size-9 rounded-lg bg-brand-500 text-white grid place-items-center">
+          <Link href="/dashboard" className="inline-flex items-center gap-2 shrink-0">
+            <span className="size-9 rounded-lg bg-brand-600 text-white grid place-items-center ring-2 ring-zing-300">
               <Home className="size-5" />
             </span>
             <span className="font-display font-extrabold text-lg text-ink-900 hidden sm:block">
@@ -86,8 +69,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   className={`inline-flex items-center gap-1.5 px-3 py-2 text-sm rounded-md transition-colors ${
                     active
-                      ? "bg-brand-50 text-brand-700 font-semibold"
-                      : "text-ink-600 hover:bg-ink-100"
+                      ? "bg-zing-200 text-ink-900 font-semibold ring-1 ring-zing-400/40"
+                      : "text-ink-600 hover:bg-zing-50 hover:text-ink-900"
                   }`}
                 >
                   <item.icon className="size-4" />
@@ -105,18 +88,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <span className="font-semibold text-ink-900">
                   {user?.username || user?.phone}
                 </span>
-                <Badge
-                  variant={isManager ? "accent" : "brand"}
-                  className="mt-0.5 text-[10px]"
-                >
+                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                  isManager
+                    ? "bg-accent-100 text-accent-800"
+                    : "bg-zing-200 text-ink-900"
+                }`}>
                   {isManager ? "مدیر" : "ساکن"}
-                </Badge>
+                </span>
               </div>
               <ChevronDown className="size-4 text-ink-500" />
             </DropdownTrigger>
 
             <DropdownContent align="end" className="min-w-56">
-              {/* User info */}
               <div className="px-3 py-3 border-b border-ink-200">
                 <p className="text-sm font-semibold text-ink-900 truncate">
                   {user?.username || user?.phone}

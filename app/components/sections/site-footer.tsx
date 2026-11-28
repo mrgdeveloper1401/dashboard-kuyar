@@ -28,7 +28,7 @@ export function SiteFooter() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="inline-flex items-center gap-2 mb-4">
-              <span className="size-9 rounded-lg bg-brand-500 text-white grid place-items-center">
+              <span className="size-9 rounded-lg bg-zing-300 text-ink-900 grid place-items-center shadow-zing">
                 <Home className="size-5" />
               </span>
               <span className="font-display font-extrabold text-lg text-white">
@@ -41,14 +41,14 @@ export function SiteFooter() {
             <div className="flex items-center gap-2 mt-4">
               <a
                 href="#"
-                className="size-9 grid place-items-center rounded-md bg-white/5 hover:bg-white/10 transition"
+                className="size-9 grid place-items-center rounded-md bg-white/5 hover:bg-zing-300 hover:text-ink-900 transition"
                 aria-label="تلگرام"
               >
                 <Send className="size-4" />
               </a>
               <a
                 href="#"
-                className="size-9 grid place-items-center rounded-md bg-white/5 hover:bg-white/10 transition"
+                className="size-9 grid place-items-center rounded-md bg-white/5 hover:bg-zing-300 hover:text-ink-900 transition"
                 aria-label="ایمیل"
               >
                 <Mail className="size-4" />
@@ -65,7 +65,7 @@ export function SiteFooter() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
-                      className="text-sm hover:text-white transition-colors"
+                      className="text-sm hover:text-zing-300 transition-colors"
                     >
                       {l.label}
                     </Link>
@@ -76,7 +76,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="border-t border-zing-300/20 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <p>© {new Date().getFullYear()} کوی یار — تمامی حقوق محفوظ است.</p>
           <p className="text-ink-500">ساخته شده با ❤️ در ایران</p>
         </div>

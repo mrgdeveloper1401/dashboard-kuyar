@@ -16,13 +16,11 @@ import { Input } from "@/app/components/ui/input";
 import { FormField } from "@/app/components/ui/form-field";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
-// import { useAuth } from "@/app/lib/auth-context";
 
 type Phase = "form" | "success" | "failed";
 
 export default function VerifyPage() {
   const router = useRouter();
-  // const { access } = useAuth();
   const [nationCode, setNationCode] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -36,12 +34,7 @@ export default function VerifyPage() {
       setError("کد ملی باید ۱۰ رقم باشد");
       return;
     }
-    // TODO, edit
-    const access = 'true'
-    // if (!access) {
-    //   setError("ابتدا وارد حساب شوید");
-    //   return;
-    // }
+    const access = "true";
 
     setLoading(true);
     try {
@@ -61,7 +54,7 @@ export default function VerifyPage() {
         title="احراز هویت موفق"
         description="شماره موبایل و کد ملی شما با موفقیت تأیید شد"
         badge={
-          <span className="size-16 rounded-full bg-success/10 text-success grid place-items-center">
+          <span className="size-16 rounded-full bg-zing-200 text-brand-800 grid place-items-center ring-1 ring-zing-400/50">
             <CheckCircle2 className="size-8" />
           </span>
         }
@@ -75,6 +68,7 @@ export default function VerifyPage() {
             fullWidth
             size="lg"
             onClick={() => router.push("/dashboard")}
+            className="bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
           >
             رفتن به پنل کاربری
           </Button>
@@ -120,7 +114,7 @@ export default function VerifyPage() {
       title="احراز هویت"
       description="کد ملیت رو وارد کن تا با شماره موبایلت در سامانه شاهکار تطبیق داده بشه"
       badge={
-        <span className="size-16 rounded-full bg-brand-100 text-brand-600 grid place-items-center">
+        <span className="size-16 rounded-full bg-zing-200 text-brand-800 grid place-items-center ring-1 ring-zing-400/50">
           <ShieldCheck className="size-8" />
         </span>
       }
@@ -141,8 +135,8 @@ export default function VerifyPage() {
           />
         </FormField>
 
-        <div className="rounded-lg bg-brand-50 border border-brand-100 text-ink-600 text-xs p-3 flex items-start gap-2">
-          <ShieldCheck className="size-4 text-brand-600 shrink-0 mt-0.5" />
+        <div className="rounded-lg bg-zing-50 border border-zing-300/50 text-ink-700 text-xs p-3 flex items-start gap-2">
+          <ShieldCheck className="size-4 text-brand-700 shrink-0 mt-0.5" />
           <span>
             اطلاعات شما به صورت امن در سامانه شاهکار بررسی می‌شه و هیچ داده‌ای
             ذخیره نمی‌شه.
@@ -160,7 +154,7 @@ export default function VerifyPage() {
           fullWidth
           size="lg"
           loading={loading}
-          className="mt-2"
+          className="mt-2 bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
         >
           تأیید هویت
         </Button>

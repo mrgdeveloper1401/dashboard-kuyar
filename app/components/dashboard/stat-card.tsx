@@ -7,12 +7,13 @@ interface StatCardProps {
   label: string;
   value: string;
   hint?: string;
-  tone?: "brand" | "accent" | "success" | "danger";
+  tone?: "brand" | "accent" | "zing" | "success" | "danger";
 }
 
 const tones = {
   brand: "bg-brand-50 text-brand-600",
   accent: "bg-accent-50 text-accent-700",
+  zing: "bg-zing-200 text-brand-800",
   success: "bg-success/10 text-success",
   danger: "bg-danger/10 text-danger",
 };
@@ -25,7 +26,7 @@ export function StatCard({
   tone = "brand",
 }: StatCardProps) {
   return (
-    <div className="bg-surface rounded-lg border border-ink-200 p-5 shadow-sm">
+    <div className="bg-surface rounded-lg border border-ink-200 p-5 shadow-sm hover:border-zing-400/50 hover:shadow-md transition-all">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm text-ink-500 mb-1">{label}</p>

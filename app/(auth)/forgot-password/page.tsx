@@ -4,12 +4,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Phone,
-  ArrowLeft,
-  ArrowRight,
-  KeyRound,
-} from "lucide-react";
+import { Phone, ArrowLeft, ArrowRight, KeyRound } from "lucide-react";
 
 import { AuthShell } from "@/app/components/auth/auth-shell";
 import { Button } from "@/app/components/ui/button";
@@ -20,13 +15,11 @@ import { OtpInput } from "@/app/components/ui/otp-input";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
-// import { useAuth } from "@/app/lib/auth-context";
 
 type Step = "phone" | "reset";
 
 export default function ForgotPasswordPage() {
   const router = useRouter();
-  // const { loginWithTokens } = useAuth();
 
   const [step, setStep] = React.useState<Step>("phone");
   const [phone, setPhone] = React.useState("");
@@ -76,13 +69,12 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
     try {
-      const res = await authApi.verifyResetPassword({
+      await authApi.verifyResetPassword({
         phone: normalizePhone(phone),
         password,
         confirm_password: confirm,
         code,
       });
-      // loginWithTokens(res);
       router.push("/dashboard");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "خطای شبکه");
@@ -101,7 +93,7 @@ export default function ForgotPasswordPage() {
       }
       badge={
         step === "reset" ? (
-          <span className="size-16 rounded-full bg-brand-100 text-brand-600 grid place-items-center">
+          <span className="size-16 rounded-full bg-zing-200 text-brand-800 grid place-items-center ring-1 ring-zing-400/50">
             <KeyRound className="size-8" />
           </span>
         ) : undefined
@@ -110,7 +102,7 @@ export default function ForgotPasswordPage() {
         step === "phone" ? (
           <Link
             href="/login"
-            className="text-brand-600 hover:text-brand-700 font-semibold inline-flex items-center gap-1"
+            className="text-brand-600 hover:text-zing-600 font-semibold inline-flex items-center gap-1"
           >
             <ArrowRight className="size-4" />
             بازگشت به ورود
@@ -146,7 +138,7 @@ export default function ForgotPasswordPage() {
             fullWidth
             size="lg"
             loading={loading}
-            className="mt-2"
+            className="mt-2 bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
           >
             دریافت کد بازیابی
             <ArrowLeft className="size-4" />
@@ -195,7 +187,7 @@ export default function ForgotPasswordPage() {
             fullWidth
             size="lg"
             loading={loading}
-            className="mt-2"
+            className="mt-2 bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
           >
             تغییر رمز و ورود
           </Button>
@@ -220,7 +212,7 @@ export default function ForgotPasswordPage() {
               type="button"
               disabled={cooldown > 0 || loading}
               onClick={() => sendOtp()}
-              className="text-brand-600 hover:text-brand-700 font-medium disabled:text-ink-400"
+              className="text-brand-600 hover:text-zing-600 font-medium disabled:text-ink-400"
             >
               {cooldown > 0 ? `ارسال مجدد (${cooldown}s)` : "ارسال مجدد کد"}
             </button>
