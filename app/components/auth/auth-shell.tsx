@@ -38,8 +38,12 @@ export function AuthShell({
             {badge && <div className="flex justify-center mb-6">{badge}</div>}
 
             <div className="text-center mb-8">
-              <h1 className="text-3xl font-extrabold text-ink-900 mb-2">{title}</h1>
-              <p className="text-ink-500 text-sm leading-relaxed">{description}</p>
+              <h1 className="text-3xl font-extrabold text-ink-900 mb-2">
+                {title}
+              </h1>
+              <p className="text-ink-500 text-sm leading-relaxed">
+                {description}
+              </p>
             </div>
 
             {/* فرم با نوار جیغ بالا */}
@@ -49,7 +53,9 @@ export function AuthShell({
             </div>
 
             {footer && (
-              <div className="mt-6 text-center text-sm text-ink-500">{footer}</div>
+              <div className="mt-6 text-center text-sm text-ink-500">
+                {footer}
+              </div>
             )}
           </div>
         </div>
@@ -65,7 +71,8 @@ export function AuthShell({
         <div
           className="absolute inset-0 opacity-[0.12]"
           style={{
-            backgroundImage: "radial-gradient(circle, #1f2a23 1px, transparent 1px)",
+            backgroundImage:
+              "radial-gradient(circle, #1f2a23 1px, transparent 1px)",
             backgroundSize: "20px 20px",
           }}
         />

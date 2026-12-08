@@ -1,6 +1,6 @@
 // app/lib/api.ts
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL;
+import { API_BASE } from "../utils/config";
 
 export class ApiError extends Error {
   status: number;

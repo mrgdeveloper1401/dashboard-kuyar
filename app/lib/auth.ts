@@ -14,7 +14,7 @@ import type {
   MessageResponse,
 } from "@/app/types/auth";
 
-const P = "/user/auth";
+const P = "/auth";
 
 export const authApi = {
   register: (payload: RegisterPayload) =>
