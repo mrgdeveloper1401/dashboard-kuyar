@@ -1,9 +1,9 @@
 // app/lib/storage.ts
 import type { TokenResponse, UserResponse } from "@/app/types/auth";
 
-const ACCESS_KEY = "nd_access";
-const REFRESH_KEY = "nd_refresh";
-const USER_KEY = "nd_user";
+const ACCESS_KEY = "access";
+const REFRESH_KEY = "refresh";
+const USER_KEY = "user";
 
 const isBrowser = () => typeof window !== "undefined";
 

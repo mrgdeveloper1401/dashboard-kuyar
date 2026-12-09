@@ -10,7 +10,7 @@ import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { FormField } from "@/app/components/ui/form-field";
 import { Avatar } from "@/app/components/ui/avatar";
-import { Badge } from "@/app/components/ui/badge";
+
 import {
   Card,
   CardContent,
@@ -30,6 +30,8 @@ export default function ProfilePage() {
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
+    console.log(`user is ${user}`);
+
     if (user) {
       setUsername(user.username ?? "");
       setEmail(user.email ?? "");
@@ -39,7 +41,7 @@ export default function ProfilePage() {
   const dirty =
     username !== (user?.username ?? "") || email !== (user?.email ?? "");
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -74,11 +76,13 @@ export default function ProfilePage() {
               <h2 className="font-bold text-lg text-ink-900 truncate">
                 {user?.username || user?.phone}
               </h2>
-              <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                user?.role === "Manager"
-                  ? "bg-accent-100 text-accent-800"
-                  : "bg-zing-200 text-ink-900"
-              }`}>
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                  user?.role === "Manager"
+                    ? "bg-accent-100 text-accent-800"
+                    : "bg-zing-200 text-ink-900"
+                }`}
+              >
                 {user?.role === "Manager" ? "مدیر ساختمان" : "ساکن"}
               </span>
             </div>
@@ -130,7 +134,10 @@ export default function ProfilePage() {
               />
             </FormField>
 
-            <FormField label="شماره موبایل" hint="شماره موبایل قابل ویرایش نیست">
+            <FormField
+              label="شماره موبایل"
+              hint="شماره موبایل قابل ویرایش نیست"
+            >
               <Input
                 type="tel"
                 value={user?.phone ?? ""}

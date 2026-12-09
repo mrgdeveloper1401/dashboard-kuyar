@@ -3,7 +3,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Phone, ArrowLeft } from "lucide-react";
 
 import { Button } from "@/app/components/ui/button";
@@ -13,11 +13,10 @@ import { FormField } from "@/app/components/ui/form-field";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
+import { tokenStorage } from "@/app/lib/storage";
 
 export function LoginForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/dashboard";
 
   const [phone, setPhone] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -43,8 +42,13 @@ export function LoginForm() {
 
     setLoading(true);
     try {
-      await authApi.login({ phone: normalizePhone(phone), password });
-      router.push(next);
+      const res = await authApi.login({
+        phone: normalizePhone(phone),
+        password,
+      });
+      tokenStorage.save(res);
+
+      router.push("/dashboard");
     } catch (err) {
       if (err instanceof ApiError) setErrors({ general: err.message });
       else setErrors({ general: "خطای شبکه. لطفاً دوباره تلاش کنید." });

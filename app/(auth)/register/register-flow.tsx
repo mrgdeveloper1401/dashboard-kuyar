@@ -22,6 +22,7 @@ import { OtpInput } from "@/app/components/ui/otp-input";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
+import { tokenStorage } from "@/app/lib/storage";
 
 type Step = "register" | "otp";
 
@@ -29,7 +30,7 @@ export function RegisterFlow() {
   const router = useRouter();
 
   const [step, setStep] = React.useState<Step>("register");
-  
+
   // فیلدهای فرم
   const [phone, setPhone] = React.useState("");
   const [username, setUsername] = React.useState("");
@@ -74,17 +75,17 @@ export function RegisterFlow() {
     setLoading(true);
     try {
       // ارسال دقیقاً طبق داکیومنت API تو
-      await authApi.register({
+      const res = await authApi.register({
         phone: normalizePhone(phone),
         username: username.trim(),
         email: email.trim(),
         password: password,
         confirm_password: confirmPassword,
       });
-      
+      tokenStorage.save(res);
+
       // اگر API ثبت‌نام مستقیماً توکن داد، می‌توانی مستقیم به داشبورد بروی:
       router.push("/dashboard");
-      
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "خطای شبکه");
     } finally {

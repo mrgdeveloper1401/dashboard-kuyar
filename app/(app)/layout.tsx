@@ -18,8 +18,6 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "@/app/lib/auth-context";
-import { Spinner } from "@/app/components/ui/spinner";
-import { Badge } from "@/app/components/ui/badge";
 import { Avatar } from "@/app/components/ui/avatar";
 import {
   Dropdown,
@@ -50,7 +48,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <header className="bg-surface border-b border-ink-200 sticky top-0 z-30">
         <div className="max-w-6xl mx-auto h-16 px-4 flex items-center justify-between gap-4">
           {/* Logo */}
-          <Link href="/dashboard" className="inline-flex items-center gap-2 shrink-0">
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center gap-2 shrink-0"
+          >
             <span className="size-9 rounded-lg bg-brand-600 text-white grid place-items-center ring-2 ring-zing-300">
               <Home className="size-5" />
             </span>
@@ -88,11 +89,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <span className="font-semibold text-ink-900">
                   {user?.username || user?.phone}
                 </span>
-                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                  isManager
-                    ? "bg-accent-100 text-accent-800"
-                    : "bg-zing-200 text-ink-900"
-                }`}>
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    isManager
+                      ? "bg-accent-100 text-accent-800"
+                      : "bg-zing-200 text-ink-900"
+                  }`}
+                >
                   {isManager ? "مدیر" : "ساکن"}
                 </span>
               </div>

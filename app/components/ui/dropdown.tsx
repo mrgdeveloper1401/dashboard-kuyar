@@ -86,7 +86,9 @@ export function DropdownContent({
     <div
       role="menu"
       className={cn(
-        "absolute mt-2 min-w-48 rounded-lg border border-ink-200 bg-surface shadow-lg z-50 py-1",
+        "absolute mt-2 min-w-48 rounded-lg border border-zing-300 shadow-lg z-50 py-1",
+        // تغییر پس‌زمینه به کرم روشن یا رنگ جیغ ملایم
+        "bg-zing-50",
         "animate-in fade-in-0 zoom-in-95",
         align === "end" ? "left-0" : "right-0",
         className,
