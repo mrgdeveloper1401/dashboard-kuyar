@@ -22,12 +22,13 @@ import { OtpInput } from "@/app/components/ui/otp-input";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
-import { tokenStorage } from "@/app/lib/storage";
+import { useAuth } from "@/app/lib/auth-context";
 
 type Step = "register" | "otp";
 
 export function RegisterFlow() {
   const router = useRouter();
+  const { loginWithTokens } = useAuth();
 
   const [step, setStep] = React.useState<Step>("register");
 
@@ -82,7 +83,7 @@ export function RegisterFlow() {
         password: password,
         confirm_password: confirmPassword,
       });
-      tokenStorage.save(res);
+      loginWithTokens(res);
 
       // اگر API ثبت‌نام مستقیماً توکن داد، می‌توانی مستقیم به داشبورد بروی:
       router.push("/dashboard");

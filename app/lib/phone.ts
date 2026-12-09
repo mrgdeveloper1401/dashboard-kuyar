@@ -1,4 +1,5 @@
 // app/lib/phone.ts
+// TODO, move into config.ts 
 export function normalizePhone(phone: string): string {
   const digits = phone.replace(/\D/g, "");
   if (digits.startsWith("98")) return "0" + digits.slice(2);

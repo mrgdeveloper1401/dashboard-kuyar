@@ -13,10 +13,11 @@ import { FormField } from "@/app/components/ui/form-field";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/lib/phone";
-import { tokenStorage } from "@/app/lib/storage";
+import { useAuth } from "@/app/lib/auth-context";
 
 export function LoginForm() {
   const router = useRouter();
+  const { loginWithTokens } = useAuth();
 
   const [phone, setPhone] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -46,7 +47,7 @@ export function LoginForm() {
         phone: normalizePhone(phone),
         password,
       });
-      tokenStorage.save(res);
+      loginWithTokens(res);
 
       router.push("/dashboard");
     } catch (err) {

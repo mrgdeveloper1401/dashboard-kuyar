@@ -15,6 +15,7 @@ import { tokenStorage } from "./storage";
 interface AuthState {
   user: UserResponse | null;
   access: string | null;
+  refresh: string | null;
   loading: boolean;
 }
 
@@ -47,6 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = React.useState<AuthState>({
     user: null,
     access: null,
+    refresh: null,
     loading: true,
   });
 
@@ -57,10 +59,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setState({
         user: stored.user,
         access: stored.access,
+        refresh: stored.refresh,
         loading: false,
       });
     } else {
-      setState({ user: null, access: null, loading: false });
+      setState({ user: null, access: null, loading: false, refresh: null });
     }
   }, []);
 
@@ -70,6 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setState({
       user: tokens.user,
       access: tokens.access,
+      refresh: tokens.refresh,
       loading: false,
     });
   }, []);
@@ -77,7 +81,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   /* ─── خروج ─── */
   const logout = React.useCallback(() => {
     tokenStorage.clear();
-    setState({ user: null, access: null, loading: false });
+    setState({ user: null, access: null, loading: false, refresh: null });
     router.push("/login");
   }, [router]);
 
@@ -114,7 +118,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // توکن نامعتبر → خروج اجباری
       tokenStorage.clear();
-      setState({ user: null, access: null, loading: false });
+      setState({ user: null, access: null, loading: false, refresh: null });
     }
   }, []);
 

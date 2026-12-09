@@ -6,8 +6,16 @@ import "./globals.css";
 
 const dana = localFont({
   src: [
-    { path: "../public/font/DanaFaNum-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../public/font/DanaFaNum-DemiBold.woff2", weight: "600", style: "normal" },
+    {
+      path: "../public/font/DanaFaNum-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/font/DanaFaNum-DemiBold.woff2",
+      weight: "600",
+      style: "normal",
+    },
   ],
   variable: "--font-dana",
   display: "swap",
@@ -19,7 +27,11 @@ export const metadata: Metadata = {
     "پلتفرمی امن برای همسایگان جهت معامله، مشاوره محلی و اطلاع از اخبار محله",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="fa" dir="rtl" className={dana.variable}>
       <body className="min-h-screen font-sans antialiased">

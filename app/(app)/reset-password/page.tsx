@@ -30,7 +30,7 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = React.useState(false);
   const [done, setDone] = React.useState(false);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.SubmitEvent) => {
     e.preventDefault();
     setError(null);
 

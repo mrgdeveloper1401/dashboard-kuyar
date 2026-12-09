@@ -45,7 +45,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-ink-50">
       {/* ─── Topbar ─── */}
-      <header className="bg-surface border-b border-ink-200 sticky top-0 z-30">
+      <header className="sticky top-0 z-50 bg-ink-50 border-b border-ink-200 shadow-sm">
         <div className="max-w-6xl mx-auto h-16 px-4 flex items-center justify-between gap-4">
           {/* Logo */}
           <Link
