@@ -1,6 +1,6 @@
 // app/lib/api.ts
 
-import { API_BASE } from "../utils/config";
+import { baseUrl } from "../utils/config";
 
 export class ApiError extends Error {
   status: number;
@@ -24,7 +24,7 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const isFormData = body instanceof FormData;
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(`${baseUrl}${path}`, {
     ...rest,
     headers: {
       ...(isFormData ? {} : { "Content-Type": "application/json" }),
