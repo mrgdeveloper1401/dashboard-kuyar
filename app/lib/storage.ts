@@ -1,5 +1,6 @@
 // app/lib/storage.ts
 import type { TokenResponse, UserResponse } from "@/app/types/auth";
+import { safeJson } from "../utils/config";
 
 const ACCESS_KEY = "access";
 const REFRESH_KEY = "refresh";
@@ -36,7 +37,7 @@ export const tokenStorage = {
     const raw = localStorage.getItem(USER_KEY);
     if (!raw) return null;
     try {
-      return JSON.parse(raw) as UserResponse;
+      return safeJson(raw) as UserResponse;
     } catch {
       return null;
     }
