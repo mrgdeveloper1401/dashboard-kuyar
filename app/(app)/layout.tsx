@@ -119,7 +119,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   <UserIcon className="size-4 text-ink-500" />
                   پروفایل من
                 </DropdownItem>
-                <DropdownItem onClick={() => router.push("/auth/verify")}>
+                <DropdownItem onClick={() => router.push("/verify")}>
                   <ShieldCheck className="size-4 text-ink-500" />
                   احراز هویت
                 </DropdownItem>

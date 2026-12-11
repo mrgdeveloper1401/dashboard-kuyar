@@ -94,7 +94,7 @@ export default function ProfilePage() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => router.push("/auth/verify")}
+            onClick={() => router.push("/verify")}
             className="border-zing-400/50 hover:bg-zing-50"
           >
             <ShieldCheck className="size-4 text-zing-600" />

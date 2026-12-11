@@ -82,7 +82,7 @@ export async function apiFetch<T>(
             });
           }
         } catch (err) {
-          // اگر رفرش هم شکست خورد، ادامه بده تا به logout برسیم
+          console.log(err);
         }
       }
     }

@@ -20,7 +20,7 @@ interface Action {
 }
 
 const actions: Action[] = [
-  { href: "/auth/verify", label: "احراز هویت", description: "کد ملی خود را تأیید کنید", icon: ShieldCheck, tone: "brand" },
+  { href: "/verify", label: "احراز هویت", description: "کد ملی خود را تأیید کنید", icon: ShieldCheck, tone: "brand" },
   { href: "/profile", label: "پروفایل من", description: "مشاهده و ویرایش اطلاعات", icon: User, tone: "brand" },
   { href: "/reset-password", label: "تغییر رمز عبور", description: "رمز عبور خود را به‌روز کنید", icon: KeyRound, tone: "accent" },
   { href: "#", label: "همسایه‌ها", description: "به‌زودی...", icon: Users, tone: "zing" },

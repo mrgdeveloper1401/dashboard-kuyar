@@ -77,5 +77,12 @@ export const authApi = {
       token,
     }),
 
+  userVerifyStatus: (token: string) =>
+    apiFetch<{
+      user: number;
+      nation_code: string;
+      is_verify_phone_and_nation_code: boolean;
+    }>(`${P}/user_verify`, { token }),
+
   me: (token: string) => apiFetch<UserOut>(`${P}/me`, { token }),
 };
