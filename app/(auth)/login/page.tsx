@@ -1,9 +1,9 @@
 // app/(auth)/login/page.tsx
-import * as React from "react";
 import Link from "next/link";
 import { AuthShell } from "@/app/components/auth/auth-shell";
 import { Spinner } from "@/app/components/ui/spinner";
 import { LoginForm } from "@/app/components/auth/Login";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "ورود به حساب",
@@ -27,7 +27,7 @@ export default function LoginPage() {
         </>
       }
     >
-      <React.Suspense
+      <Suspense
         fallback={
           <div className="h-64 grid place-items-center">
             <Spinner className="size-8" />
@@ -35,7 +35,7 @@ export default function LoginPage() {
         }
       >
         <LoginForm />
-      </React.Suspense>
+      </Suspense>
     </AuthShell>
   );
 }

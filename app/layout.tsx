@@ -1,7 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Providers } from "./providers";
 import "./globals.css";
 
 const dana = localFont({
@@ -24,7 +23,7 @@ const dana = localFont({
 export const metadata: Metadata = {
   title: "کوی یار — محله‌ات، آشنا تر از همیشه",
   description:
-    "پلتفرمی امن برای همسایگان جهت معامله، مشاوره محلی و اطلاع از اخبار محله",
+    "پلتفرمی امن برای همسایگان جهت معامله، مشاوره محلی و اطلاع از اخبار محله و خرید از محله",
 };
 
 export default function RootLayout({
@@ -34,9 +33,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fa" dir="rtl" className={dana.variable}>
-      <body className="min-h-screen font-sans antialiased">
-        <Providers>{children}</Providers>
-      </body>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }

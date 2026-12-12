@@ -54,6 +54,7 @@ export function Hero() {
             </div>
 
             {/* Trust badges */}
+            {/* TODO, use real data */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm text-ink-500">
               <div className="flex items-center gap-1.5">
                 <Users className="size-4 text-brand-500" />
@@ -87,7 +88,7 @@ export function Hero() {
             </div>
 
             {/* Floating card 1 */}
-            <div className="absolute -top-4 -left-4 bg-surface rounded-lg shadow-lg p-3 border border-ink-200 hidden sm:block">
+            <div className="absolute -top-4 -left-4 bg-surface rounded-lg shadow-lg p-3 border bg-zing-200 border-ink-200 hidden sm:block">
               <div className="flex items-center gap-2">
                 <span className="size-8 rounded-full bg-brand-100 text-brand-600 grid place-items-center text-sm font-bold">
                   م

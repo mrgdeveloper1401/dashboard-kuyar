@@ -16,14 +16,15 @@ import { Input } from "@/app/components/ui/input";
 import { FormField } from "@/app/components/ui/form-field";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
-import { tokenStorage } from "@/app/lib/storage";
-import { useAuth } from "@/app/lib/auth-context";
 
 type Phase = "form" | "success" | "failed";
 
-export function VerifyForm() {
+interface Props {
+  access: string;
+}
+
+export function VerifyForm({ access }: Props) {
   const router = useRouter();
-  const { refreshUser } = useAuth();
   const [nationCode, setNationCode] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -37,11 +38,6 @@ export function VerifyForm() {
       setError("کد ملی باید ۱۰ رقم باشد");
       return;
     }
-    const access = tokenStorage.getAccess();
-    if (!access) {
-      router.push("/login");
-      return;
-    }
 
     setLoading(true);
     try {
@@ -49,11 +45,6 @@ export function VerifyForm() {
       const isSuccess = res.is_verify_phone_and_nation_code;
 
       setPhase(isSuccess ? "success" : "failed");
-
-      // اگر موفق بود، اطلاعات کاربر را در کانتکست آپدیت میکنیم
-      if (isSuccess) {
-        await refreshUser();
-      }
     } catch (err) {
       if (err instanceof ApiError) setError(err.message);
       else setError("خطای شبکه. لطفاً دوباره تلاش کنید.");
@@ -61,26 +52,6 @@ export function VerifyForm() {
       setLoading(false);
     }
   };
-
-  // check verify already exists
-  React.useEffect(() => {
-    const checkStatus = async () => {
-      const access = tokenStorage.getAccess();
-      if (!access) return;
-
-      try {
-        const res = await authApi.userVerifyStatus(access);
-        if (res.is_verify_phone_and_nation_code) {
-          setPhase("success");
-        }
-      } catch (err) {
-        // اگر خطایی رخ داد، نادیده بگیر و فرم را نشان بده
-        console.error("Failed to check verify status:", err);
-      }
-    };
-
-    checkStatus();
-  }, []);
 
   if (phase === "success") {
     return (

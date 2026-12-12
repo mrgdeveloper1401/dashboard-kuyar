@@ -21,14 +21,13 @@ import { FormField } from "@/app/components/ui/form-field";
 import { OtpInput } from "@/app/components/ui/otp-input";
 import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
-import { normalizePhone } from "@/app/lib/phone";
-import { useAuth } from "@/app/lib/auth-context";
+import { normalizePhone } from "@/app/utils/config";
+import { saveAuthCookies } from "@/app/actions/auth-actions";
 
 type Step = "register" | "otp";
 
 export function RegisterFlow() {
   const router = useRouter();
-  const { loginWithTokens } = useAuth();
 
   const [step, setStep] = React.useState<Step>("register");
 
@@ -83,7 +82,7 @@ export function RegisterFlow() {
         password: password,
         confirm_password: confirmPassword,
       });
-      loginWithTokens(res);
+      saveAuthCookies(res);
 
       // اگر API ثبت‌نام مستقیماً توکن داد، می‌توانی مستقیم به داشبورد بروی:
       router.push("/dashboard");

@@ -1,24 +1,20 @@
 // components/sections/site-header.tsx
 "use client";
 
-import { useAuth } from "@/app/lib/auth-context";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import type { UserResponse } from "@/app/types/auth";
 
-export default function Header() {
+// تعریف Props که از سرور دریافت می‌شود
+interface SiteHeaderProps {
+  user: UserResponse | null;
+}
+
+export default function SiteHeader({ user }: SiteHeaderProps) {
   const router = useRouter();
-  const { isAuthenticated, loading, user, logout } = useAuth();
 
-  // در حین لود شدن وضعیت کاربر، یک پلیس‌هولدر یا هیچ چیز نشان نده تا صفحه نپرد
-  if (loading) {
-    return (
-      <header className="sticky top-0 z-50 w-full border-b border-ink-300/40 bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className="h-9 w-20 animate-pulse rounded-xl bg-ink-100" />
-        </div>
-      </header>
-    );
-  }
+  // آیا کاربر لاگین است؟ (اگر کاربر پاس داده شده باشد، یعنی لاگین است)
+  const isAuthenticated = !!user;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-ink-300/40 bg-white/80 backdrop-blur-md">
@@ -52,7 +48,7 @@ export default function Header() {
             // ─── وضعیت لاگین شده ───
             <>
               <span className="hidden text-sm font-medium text-ink-600 sm:inline ml-2">
-                خوش آمدی، {user?.username || "کاربر"}
+                خوش آمدی، {user?.username || user?.phone || "کاربر"}
               </span>
               <button
                 onClick={() => router.push("/dashboard")}

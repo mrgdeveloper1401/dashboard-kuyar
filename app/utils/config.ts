@@ -1,10 +1,6 @@
 // app/utils/config.ts
 const backendUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-// const dockerUrl = process.env.INTERNAL_API_URL;
 
-// const isDev = process.env.NODE_ENV === "development";
-
-// export const baseUrl = isDev ? backendUrl : dockerUrl;
 export const baseUrl = backendUrl;
 
 export function safeJson(text: string) {
@@ -13,4 +9,20 @@ export function safeJson(text: string) {
   } catch {
     return text;
   }
+}
+
+// نام کوکی‌ها
+export const ACCESS_COOKIE = "access_token";
+export const REFRESH_COOKIE = "refresh_token";
+export const USER_COOKIE = "user_data";
+
+export function normalizePhone(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.startsWith("98")) return "0" + digits.slice(2);
+  if (digits.startsWith("9") && digits.length === 10) return "0" + digits;
+  return digits;
+}
+
+export function isValidIranPhone(phone: string): boolean {
+  return /^09\d{9}$/.test(normalizePhone(phone));
 }

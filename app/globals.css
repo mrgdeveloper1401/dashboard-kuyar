@@ -1,20 +1,24 @@
 /* app/globals.css */
 @import "tailwindcss";
 
-@theme {
-  /* ─── Brand — سبز محله‌ای ─── */
-  --color-brand-50: #f1f7f2;
-  --color-brand-100: #dcebe0;
-  --color-brand-200: #bcd8c4;
-  --color-brand-300: #8ebd9c;
-  --color-brand-400: #5c9a70;
-  --color-brand-500: #3d7a53;
-  --color-brand-600: #2f6142;
-  --color-brand-700: #274e36;
-  --color-brand-800: #213f2d;
-  --color-brand-900: #1b3426;
+@theme inline {
+  /* ─── Fonts ─── */
+  --font-sans: var(--font-dana), "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-estedad), "Vazirmatn", sans-serif;
 
-  /* ─── Accent — کهربایی (CTA) ─── */
+  /* ─── Brand (نگاشت به متغیرهای داینامیک) ─── */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+
+  /* ─── Accent (برای دکمه‌های ثانویه و تاکیدات) ─── */
   --color-accent-50: #fdf8ec;
   --color-accent-100: #f9edcb;
   --color-accent-200: #f4dc94;
@@ -24,38 +28,33 @@
   --color-accent-600: #cf8f22;
   --color-accent-700: #a86f18;
 
-  /* ─── Neutral — کرم/خاکستری گرم ─── */
-  --color-ink-50: #faf8f3;
-  --color-ink-100: #f4f1ea;
-  --color-ink-200: #e6e1d6;
-  --color-ink-300: #cbd5c4;
-  --color-ink-400: #9aa89c;
-  --color-ink-500: #6b7a70;
-  --color-ink-600: #4f5c53;
-  --color-ink-700: #3b4a40;
-  --color-ink-800: #2a362e;
-  --color-ink-900: #1f2a23;
+  /* ─── Neutral / Ink (نگاشت به متغیرهای داینامیک) ─── */
+  --color-ink-50: var(--ink-50);
+  --color-ink-100: var(--ink-100);
+  --color-ink-200: var(--ink-200);
+  --color-ink-300: var(--ink-300);
+  --color-ink-400: var(--ink-400);
+  --color-ink-500: var(--ink-500);
+  --color-ink-600: var(--ink-600);
+  --color-ink-700: var(--ink-700);
+  --color-ink-800: var(--ink-800);
+  --color-ink-900: var(--ink-900);
 
-  /* ─── Zing — رنگ جیغ (نئون لیمویی) ─── */
-  --color-zing-50:  #f7ffe0;
-  --color-zing-100: #edffb8;
-  --color-zing-200: #dcff7a;
-  --color-zing-300: #c8ff3d;  /* جیغ اصلی */
-  --color-zing-400: #b4f000;
-  --color-zing-500: #9ad600;
-  --color-zing-600: #7ab000;
-  --color-zing-700: #5c8a00;
+  /* ─── Zing (رنگ تاکید/جیغ) - برای هماهنگی با تم جدید، سبز روشن می‌شود ─── */
+  --color-zing-50: #f0fdf4;
+  --color-zing-100: #dcfce7;
+  --color-zing-200: #bbf7d0;
+  --color-zing-300: #43B07C; /* جایگزین رنگ نئونی قبلی */
+  --color-zing-400: #359a6a;
+  --color-zing-500: #2e865a;
+  --color-zing-600: #26704a;
+  --color-zing-700: #1e5a3b;
 
   /* ─── Semantic ─── */
-  --color-success: #3d7a53;
+  --color-success: var(--brand-500);
   --color-warning: #e8a93a;
-  --color-danger: #c0453c;
-  --color-info: #3a7ca5;
-
-  /* ─── Fonts ─── */
-  --font-sans:
-    var(--font-dana), "Vazirmatn", system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-estedad), "Vazirmatn", sans-serif;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
 
   /* ─── Radius ─── */
   --radius-sm: 8px;
@@ -64,27 +63,101 @@
   --radius-pill: 999px;
 
   /* ─── Shadows ─── */
-  --shadow-sm: 0 1px 2px rgba(31, 42, 35, 0.06);
-  --shadow-md: 0 4px 16px rgba(31, 42, 35, 0.08);
-  --shadow-lg: 0 12px 32px rgba(31, 42, 35, 0.12);
-  --shadow-zing: 0 8px 24px rgba(180, 240, 0, 0.35);
+  --shadow-sm: 0 1px 2px rgba(7, 58, 72, 0.06);
+  --shadow-md: 0 4px 16px rgba(7, 58, 72, 0.08);
+  --shadow-lg: 0 12px 32px rgba(7, 58, 72, 0.12);
+  --shadow-zing: 0 8px 24px rgba(67, 176, 124, 0.35);
+}
+
+/* =========================================
+   تم روشن (پیش‌فرض) - پالت جدید
+   ========================================= */
+:root {
+  /* رنگ‌های برند (Brand) */
+  --brand-50: #f0fdf4;
+  --brand-100: #dcfce7;
+  --brand-200: #bbf7d0;
+  --brand-300: #86efac;
+  --brand-400: #5bc791; /* از پالت دوم */
+  --brand-500: #43B07C; /* رنگ اصلی سبز */
+  --brand-600: #359a6a; /* هاور */
+  --brand-700: #2e865a;
+  --brand-800: #26704a;
+  --brand-900: #073A48; /* آبی نفتی تیره برای تاکیدات */
+
+  /* رنگ‌های خنثی (Ink) - هماهنگ با آبی نفتی */
+  --ink-50: #f8fafb;
+  --ink-100: #eef4f5;
+  --ink-200: #d9e6e8;
+  --ink-300: #b3cdd1;
+  --ink-400: #8baeb4;
+  --ink-500: #5f8790;
+  --ink-600: #3d6872;
+  --ink-700: #2a4f57;
+  --ink-800: #173b42;
+  --ink-900: #073A48;
+
+  /* پس‌زمینه‌ها */
+  --bg: #f8fafb;
+  --surface: #ffffff;
+  --surface-2: #eef4f5;
+  --border: #d9e6e8;
+  --text-strong: #073A48;
+  --text: #2a4f57;
+  --text-muted: #5f8790;
+
+  /* رنگ جیغ (حالا سبز روشن است) */
+  --bg-zing: var(--color-zing-200);
+  --bg-zing-soft: var(--color-zing-50);
+
+  color-scheme: light;
+}
+
+/* =========================================
+   تم تیره
+   ========================================= */
+html.dark {
+  /* رنگ‌های برند در حالت تیره */
+  --brand-50: #073A48;
+  --brand-100: #0a4a5c;
+  --brand-200: #0d5a70;
+  --brand-300: #1a7a8a;
+  --brand-400: #5bc791;
+  --brand-500: #43B07C;
+  --brand-600: #359a6a;
+  --brand-700: #2e865a;
+  --brand-800: #26704a;
+  --brand-900: #f0fdf4; /* در حالت تیره، برند 900 باید روشن باشد */
+
+  /* رنگ‌های خنثی (Ink) در حالت تیره */
+  --ink-50: #041e25;
+  --ink-100: #073A48;
+  --ink-200: #0a4a5c;
+  --ink-300: #0d5a70;
+  --ink-400: #1a7a8a;
+  --ink-500: #5bc791;
+  --ink-600: #86efac;
+  --ink-700: #bbf7d0;
+  --ink-800: #dcfce7;
+  --ink-900: #f0fdf4;
+
+  /* پس‌زمینه‌ها */
+  --bg: #041e25;
+  --surface: #073A48;
+  --surface-2: #0a4a5c;
+  --border: rgba(67, 176, 124, 0.3);
+  --text-strong: #f0fdf4;
+  --text: rgba(240, 253, 244, 0.7);
+  --text-muted: rgba(240, 253, 244, 0.4);
+
+  /* رنگ جیغ در حالت تیره */
+  --bg-zing: #43B07C;
+  --bg-zing-soft: #0a4a5c;
+
+  color-scheme: dark;
 }
 
 /* ─── Base ─── */
-:root {
-  --bg: #faf8f3;
-  --surface: #ffffff;
-  --surface-2: #f4f1ea;
-  --border: #e6e1d6;
-  --text-strong: #1f2a23;
-  --text: #3b4a40;
-  --text-muted: #6b7a70;
-
-  /* جیغ برای بخش‌های خاص */
-  --bg-zing: var(--color-zing-200);
-  --bg-zing-soft: var(--color-zing-50);
-}
-
 * {
   box-sizing: border-box;
 }
@@ -117,25 +190,25 @@ h3 { font-size: 22px; font-weight: 600; }
 
 /* ─── Focus ring (دسترسی‌پذیری) ─── */
 :focus-visible {
-  outline: 2px solid var(--color-brand-500);
+  outline: 2px solid var(--brand-500);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* ─── Selection ─── */
 ::selection {
-  background: var(--color-zing-200);
-  color: var(--color-brand-900);
+  background: var(--brand-500);
+  color: #ffffff;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--color-ink-100); }
+::-webkit-scrollbar-track { background: var(--ink-100); }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-ink-300);
+  background: var(--ink-300);
   border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--color-ink-400); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-400); }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
@@ -146,29 +219,29 @@ h3 { font-size: 22px; font-weight: 600; }
   animation: fadeIn 0.4s ease-out;
 }
 
-/* ─── Utility classes برای رنگ جیغ ─── */
+/* ─── Utility classes ─── */
 .bg-zing {
   background: var(--bg-zing);
-  color: var(--color-ink-900);
+  color: var(--ink-900);
 }
 
 .bg-zing-soft {
   background: var(--bg-zing-soft);
-  color: var(--color-ink-900);
+  color: var(--ink-900);
 }
 
 .bg-zing-gradient {
   background: linear-gradient(
     135deg,
-    var(--color-zing-200) 0%,
-    var(--color-zing-300) 50%,
-    var(--color-brand-200) 100%
+    var(--brand-400) 0%,
+    var(--brand-500) 50%,
+    var(--brand-900) 100%
   );
-  color: var(--color-ink-900);
+  color: #ffffff;
 }
 
-.text-zing { color: var(--color-zing-600); }
+.text-zing { color: var(--brand-600); }
 
-.border-zing { border-color: var(--color-zing-300); }
+.border-zing { border-color: var(--brand-400); }
 
 .shadow-zing { box-shadow: var(--shadow-zing); }

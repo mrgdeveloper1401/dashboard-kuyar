@@ -4,23 +4,34 @@ export type OtpType = "login" | "reset_password" | "register";
 export type UserRole = "Resident" | "Manager";
 
 export interface UserOut {
-  id: number;
+  id?: number;
   phone: string;
   username: string;
-  email?: string | null;
-  first_name?: string | null;
-  last_name?: string | null;
-  role: string;
-  is_verified: boolean;
+  email?: string;
+  first_name?: string;
+  last_name?: string;
+  role: UserRole;
+  is_verified?: boolean;
   is_staff: boolean;
 }
 
+export interface UpdateProfilePayload {
+  username?: string;
+  email?: string;
+  first_name?: string;
+  last_name?: string;
+}
+
 export interface UserResponse {
+  id?: number;
   phone: string;
   username?: string | null;
   email: string;
   role: UserRole;
   is_staff: boolean;
+  first_name?: string;
+  last_name?: string;
+  is_verified?: boolean;
 }
 
 export interface TokenResponse {

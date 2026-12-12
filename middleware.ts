@@ -1,61 +1,67 @@
-// middleware.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-// import { baseUrl } from "./app/utils/config";
+import {
+  ACCESS_COOKIE,
+  REFRESH_COOKIE,
+  baseUrl,
+  safeJson,
+} from "./app/utils/config";
 
 export async function middleware(request: NextRequest) {
-  // const token = request.cookies.get("token")?.value;
-  // const refreshToken = request.cookies.get("refresh_token")?.value;
+  const token = request.cookies.get(ACCESS_COOKIE)?.value;
+  const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value;
 
-  // const loginUrl = new URL("/login", request.url);
+  const loginUrl = new URL("/login", request.url);
 
-  // if (!token && !refreshToken) {
-  //   return NextResponse.redirect(loginUrl);
-  // }
+  if (!token && !refreshToken) {
+    return NextResponse.redirect(loginUrl);
+  }
 
-  // if (!token && refreshToken) {
-  //   try {
-  //     // درخواست به بک‌اند برای گرفتن توکن جدید (از fetch استفاده می‌کنیم چون در Edge هستیم)
-  //     const res = await fetch(`${baseUrl}/auth/token/refresh`, {
-  //       method: "POST",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify({ refresh: refreshToken }),
-  //     });
+  if (!token && refreshToken) {
+    try {
+      const res = await fetch(`${baseUrl}/auth/token/refresh/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: safeJson(refreshToken),
+      });
 
-  //     if (res.ok) {
-  //       const data = await res.json();
-  //       const newAccess = data.access;
-  //       const expireDate = data.access_token_life_time;
+      if (res.ok) {
+        const data = await res.json();
+        const response = NextResponse.next();
 
-  //       // ساخت پاسخ برای ادامه مسیر
-  //       const response = NextResponse.next();
+        response.cookies.set(ACCESS_COOKIE, data.access, {
+          httpOnly: true, // ← اگر httpOnly می‌خواهید، true
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 7,
+        });
 
-  //       // ست کردن کوکی جدید در پاسخ
-  //       response.cookies.set("token", newAccess, {
-  //         httpOnly: true,
-  //         secure: process.env.NODE_ENV === "production",
-  //         sameSite: "lax",
-  //         path: "/",
-  //         expires: new Date(expireDate),
-  //       });
-
-  //       return response;
-  //     } else {
-  //       // اگر رفرش توکن هم منقضی شده بود، کوکی‌ها را پاک کن و بفرست لاگین
-  //       const response = NextResponse.redirect(new URL("/login", request.url));
-  //       response.cookies.delete("token");
-  //       response.cookies.delete("refresh_token");
-  //       return response;
-  //     }
-  //   } catch (error) {
-  //     // در صورت خطای شبکه
-  //     return NextResponse.redirect(new URL("/login", request.url));
-  //   }
-  // }
+        if (data.refresh) {
+          response.cookies.set(REFRESH_COOKIE, data.refresh, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+            maxAge: 60 * 60 * 24 * 7,
+          });
+        }
+        return response;
+      } else {
+        const response = NextResponse.redirect(loginUrl);
+        response.cookies.delete(ACCESS_COOKIE);
+        response.cookies.delete(REFRESH_COOKIE);
+        return response;
+      }
+    } catch (error) {
+      console.error(error);
+      return NextResponse.redirect(loginUrl);
+    }
+  }
 
   return NextResponse.next();
 }
 
-// export const config = {
-//   matcher: ["/dashboard", "/dashboard/:path"],
-// };
+export const config = {
+  matcher: ["/dashboard", "/dashboard/:path", "/verify", "/profile"],
+};

@@ -12,6 +12,7 @@ import type {
   VerifyOtpPayload,
   VerifyResetPasswordPayload,
   MessageResponse,
+  UpdateProfilePayload,
 } from "@/app/types/auth";
 
 const P = "/auth";
@@ -85,4 +86,7 @@ export const authApi = {
     }>(`${P}/user_verify`, { token }),
 
   me: (token: string) => apiFetch<UserOut>(`${P}/me`, { token }),
+
+  updateMe: (payload: UpdateProfilePayload, token: string) =>
+    apiFetch<UserOut>(`${P}/me`, { method: "PATCH", body: payload, token }),
 };

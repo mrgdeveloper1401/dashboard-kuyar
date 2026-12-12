@@ -1,7 +1,6 @@
 // app/lib/api.ts
-
 import { baseUrl, safeJson } from "../utils/config";
-import { tokenStorage } from "./storage";
+import { ACCESS_COOKIE, REFRESH_COOKIE } from "../utils/config";
 
 export class ApiError extends Error {
   status: number;
@@ -20,13 +19,36 @@ interface RequestOptions extends Omit<RequestInit, "body"> {
   isRetry?: boolean;
 }
 
+/**
+ * خواندن توکن از کوکی — فقط در کلاینت.
+ * در سرور، توکن را از cookies() بگیرید و به عنوان token پاس بدهید.
+ */
+function getClientTokens(): { access: string | null; refresh: string | null } {
+  if (typeof window === "undefined") {
+    return { access: null, refresh: null };
+  }
+  const get = (name: string) => {
+    const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+    return match ? decodeURIComponent(match[2]) : null;
+  };
+  return { access: get(ACCESS_COOKIE), refresh: get(REFRESH_COOKIE) };
+}
+
 export async function apiFetch<T>(
   path: string,
-  { body, token, headers, ...rest }: RequestOptions = {},
+  { body, token, headers, isRetry, ...rest }: RequestOptions = {},
 ): Promise<T> {
   const isFormData = body instanceof FormData;
 
-  const finalToken = token || tokenStorage.getAccess();
+  // تعیین توکن: اول از آرگومان، بعد از کوکی کلاینت
+  let finalToken = token;
+  let refreshToken: string | null = null;
+
+  if (!finalToken) {
+    const clientTokens = getClientTokens();
+    finalToken = clientTokens.access ?? undefined;
+    refreshToken = clientTokens.refresh;
+  }
 
   const res = await fetch(`${baseUrl}${path}`, {
     ...rest,
@@ -45,47 +67,52 @@ export async function apiFetch<T>(
   const text = await res.text();
   const data = text ? safeJson(text) : null;
 
-  if (!res.ok) {
-    // ─── مدیریت خطای 401 (توکن منقضی شده) ───
-    if (res.status === 401) {
-      const refreshToken = tokenStorage.getRefresh();
+  // ─── مدیریت 401 ───
+  if (res.status === 401 && !isRetry) {
+    if (!refreshToken) {
+      const clientTokens = getClientTokens();
+      refreshToken = clientTokens.refresh;
+    }
 
-      if (refreshToken) {
-        try {
-          // درخواست به بک‌اند برای گرفتن توکن جدید
-          const refreshRes = await fetch(`${baseUrl}/auth/token/refresh/`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: safeJson(refreshToken),
-          });
+    if (refreshToken) {
+      try {
+        const refreshRes = await fetch(`${baseUrl}/auth/token/refresh/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ refresh: refreshToken }),
+        });
 
-          if (refreshRes.ok) {
-            const refreshData = await refreshRes.json();
+        if (refreshRes.ok) {
+          const refreshData = await refreshRes.json();
 
-            // (چون فقط access عوض شده، بقیه مقادیر را از استوریج فعلی می‌خوانیم)
-            const currentUser = tokenStorage.getUser();
-            tokenStorage.save({
-              access: refreshData.access,
-              refresh: refreshData.refresh || refreshToken, // اگر بک‌اند refresh جدید داد
-              access_token_life_time: refreshData.access_token_life_time || "",
-              refresh_token_life_time: "",
-              user: currentUser!,
-            });
-
-            // درخواست اولیه را دوباره با توکن جدید ارسال کن
-            return apiFetch<T>(path, {
-              body,
-              headers,
-              ...rest,
-              token: refreshData.access, // توکن جدید
-              isRetry: true, // جلوگیری از حلقه
-            });
+          // ذخیره توکن جدید در کوکی — فقط در کلاینت
+          if (typeof window !== "undefined") {
+            const opts = "path=/; max-age=604800; SameSite=Lax";
+            document.cookie = `${ACCESS_COOKIE}=${encodeURIComponent(refreshData.access)}; ${opts}`;
+            if (refreshData.refresh) {
+              document.cookie = `${REFRESH_COOKIE}=${encodeURIComponent(refreshData.refresh)}; ${opts}`;
+            }
           }
-        } catch (err) {
-          console.log(err);
+          // در سرور، توکن جدید را نمی‌توانیم ست کنیم (Next.js Server Component اجازه نمی‌دهد).
+          // برای سرور، منطق رفرش باید در middleware.ts باشد (که هست).
+
+          return apiFetch<T>(path, {
+            body,
+            headers,
+            ...rest,
+            token: refreshData.access,
+            isRetry: true,
+          });
         }
+      } catch (err) {
+        console.error("Refresh token failed:", err);
       }
     }
+
+    throw new ApiError(401, "Unauthorized — please log in again", data);
+  }
+
+  if (!res.ok) {
     const msg =
       (data && (data.detail || data.message)) ||
       `خطا در ارتباط با سرور (${res.status})`;
