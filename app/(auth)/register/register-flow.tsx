@@ -1,7 +1,6 @@
 // app/(auth)/register/register-flow.tsx
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -23,34 +22,35 @@ import { authApi } from "@/app/lib/auth";
 import { ApiError } from "@/app/lib/api";
 import { normalizePhone } from "@/app/utils/config";
 import { saveAuthCookies } from "@/app/actions/auth-actions";
+import { useEffect, useState, SubmitEvent } from "react";
 
 type Step = "register" | "otp";
 
 export function RegisterFlow() {
   const router = useRouter();
 
-  const [step, setStep] = React.useState<Step>("register");
+  const [step, setStep] = useState<Step>("register");
 
   // فیلدهای فرم
-  const [phone, setPhone] = React.useState("");
-  const [username, setUsername] = React.useState("");
-  const [email, setEmail] = React.useState("");
-  const [password, setPassword] = React.useState("");
-  const [confirmPassword, setConfirmPassword] = React.useState("");
-  const [code, setCode] = React.useState("");
+  const [phone, setPhone] = useState("");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [code, setCode] = useState("");
 
-  const [error, setError] = React.useState<string | null>(null);
-  const [loading, setLoading] = React.useState(false);
-  const [cooldown, setCooldown] = React.useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (cooldown <= 0) return;
     const t = setInterval(() => setCooldown((c) => c - 1), 1000);
     return () => clearInterval(t);
   }, [cooldown]);
 
   // ─── مرحله ۱: ارسال اطلاعات ثبت‌نام ───
-  const createUser = async (e: React.SubmitEvent<HTMLFormElement>) => {
+  const createUser = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
 

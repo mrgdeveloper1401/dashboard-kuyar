@@ -25,6 +25,8 @@ export default async function VerifyPage() {
     try {
       const res = await authApi.userVerifyStatus(accessToken);
       isVerified = res.is_verify_phone_and_nation_code;
+      console.log(isVerified);
+      
     } catch (error) {
       console.log(error);
       isVerified = false;

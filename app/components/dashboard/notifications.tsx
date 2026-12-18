@@ -1,20 +1,54 @@
 // app/components/dashboard/notifications.tsx
 import { Bell, ShieldCheck, Megaphone, Sparkles } from "lucide-react";
 import { Badge } from "@/app/components/ui/badge";
+import {
+  notificationResponse,
+  notificationType,
+} from "@/app/types/notification.type";
 
-const items = [
-  { icon: ShieldCheck, title: "احراز هویت خود را تکمیل کنید", time: "همین حالا", tone: "warning" as const },
-  { icon: Sparkles, title: "به کوی یار خوش آمدید 🎉", time: "۲ ساعت پیش", tone: "success" as const },
-  { icon: Megaphone, title: "به‌زودی امکانات جدید در راه است", time: "دیروز", tone: "brand" as const },
-];
+type Tone = "warning" | "success" | "brand";
 
-const toneBadge = {
-  warning: "accent" as const,
-  success: "success" as const,
-  brand: "brand" as const,
+// نگاشت نوع اعلان به آیکون و لحن (بر اساس محتوا/عنوان یا id)
+function getNotificationMeta(n: notificationType): {
+  icon: typeof Bell;
+  tone: Tone;
+} {
+  const title = n.title.toLowerCase();
+
+  if (
+    title.includes("احراز") ||
+    title.includes("تایید") ||
+    title.includes("تأیید")
+  ) {
+    return { icon: ShieldCheck, tone: "warning" };
+  }
+  if (title.includes("خوش آمد") || title.includes("خوش‌آمد")) {
+    return { icon: Sparkles, tone: "success" };
+  }
+  return { icon: Megaphone, tone: "brand" };
+}
+
+const toneBadge: Record<Tone, "accent" | "success" | "brand"> = {
+  warning: "accent",
+  success: "success",
+  brand: "brand",
 };
 
-export function Notifications() {
+const toneLabel: Record<Tone, string> = {
+  warning: "مهم",
+  success: "جدید",
+  brand: "اطلاع",
+};
+
+type Props = {
+  notifications: notificationResponse;
+};
+
+export function Notifications({ notifications }: Props) {
+  const allItems = notifications?.items ?? [];
+  const items = allItems.slice(0, 5);
+  const count = notifications?.count ?? items.length;
+
   return (
     <div className="bg-surface rounded-lg border border-ink-200 shadow-sm">
       <div className="flex items-center justify-between p-5 border-b border-ink-200">
@@ -23,28 +57,47 @@ export function Notifications() {
           اعلان‌ها
         </h3>
         <span className="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-zing-300 text-ink-900 text-xs font-extrabold ring-1 ring-zing-400/40">
-          {items.length}
+          {count}
         </span>
       </div>
-      <ul className="divide-y divide-ink-200">
-        {items.map((n, i) => (
-          <li
-            key={i}
-            className="flex items-start gap-3 p-4 hover:bg-zing-50 transition-colors"
-          >
-            <span className="size-9 rounded-lg bg-zing-200 text-brand-800 grid place-items-center shrink-0 ring-1 ring-zing-300/40">
-              <n.icon className="size-4" />
-            </span>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm text-ink-900 leading-relaxed">{n.title}</p>
-              <p className="text-xs text-ink-400 mt-0.5">{n.time}</p>
-            </div>
-            <Badge variant={toneBadge[n.tone]} className="shrink-0 text-[10px]">
-              {n.tone === "warning" ? "مهم" : n.tone === "success" ? "جدید" : "اطلاع"}
-            </Badge>
-          </li>
-        ))}
-      </ul>
+
+      {items.length === 0 ? (
+        <p className="p-6 text-sm text-ink-400 text-center">
+          اعلان جدیدی ندارید
+        </p>
+      ) : (
+        <ul className="divide-y divide-ink-200">
+          {items.map((n) => {
+            const { icon: Icon, tone } = getNotificationMeta(n);
+            return (
+              <li
+                key={n.id}
+                className="flex items-start gap-3 p-4 hover:bg-zing-50 transition-colors"
+              >
+                <span className="size-9 rounded-lg bg-zing-200 text-brand-800 grid place-items-center shrink-0 ring-1 ring-zing-300/40">
+                  <Icon className="size-4" />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm text-ink-900 leading-relaxed">
+                    {n.title}
+                  </p>
+                  {n.content && (
+                    <p className="text-xs text-ink-500 mt-0.5 line-clamp-2">
+                      {n.content}
+                    </p>
+                  )}
+                </div>
+                <Badge
+                  variant={toneBadge[tone]}
+                  className="shrink-0 text-[10px]"
+                >
+                  {toneLabel[tone]}
+                </Badge>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

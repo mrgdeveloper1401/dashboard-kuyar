@@ -15,12 +15,14 @@ import { QuickActions } from "@/app/components/dashboard/quick-actions";
 import { Notifications } from "@/app/components/dashboard/notifications";
 import { Button } from "@/app/components/ui/button";
 import { UserOut } from "@/app/types/auth";
+import { notificationResponse } from "@/app/types/notification.type";
 
 interface DashboardContentProps {
   user: UserOut;
+  notifications: notificationResponse
 }
 
-export function DashboardContent({ user }: DashboardContentProps) {
+export function DashboardContent({ user, notifications }: DashboardContentProps) {
   const isManager = user?.role === "Manager";
 
   return (
@@ -91,7 +93,7 @@ export function DashboardContent({ user }: DashboardContentProps) {
 
       {/* ─── Notifications ─── */}
       <section>
-        <Notifications />
+        <Notifications notifications={notifications}/>
       </section>
     </div>
   );
