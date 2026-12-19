@@ -19,10 +19,13 @@ import { notificationResponse } from "@/app/types/notification.type";
 
 interface DashboardContentProps {
   user: UserOut;
-  notifications: notificationResponse
+  notifications: notificationResponse;
 }
 
-export function DashboardContent({ user, notifications }: DashboardContentProps) {
+export function DashboardContent({
+  user,
+  notifications,
+}: DashboardContentProps) {
   const isManager = user?.role === "Manager";
 
   return (
@@ -93,7 +96,7 @@ export function DashboardContent({ user, notifications }: DashboardContentProps)
 
       {/* ─── Notifications ─── */}
       <section>
-        <Notifications notifications={notifications}/>
+        <Notifications notifications={notifications} />
       </section>
     </div>
   );

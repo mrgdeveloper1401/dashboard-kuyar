@@ -5,6 +5,7 @@ import {
   notificationResponse,
   notificationType,
 } from "@/app/types/notification.type";
+import Link from "next/link";
 
 type Tone = "warning" | "success" | "brand";
 
@@ -59,6 +60,12 @@ export function Notifications({ notifications }: Props) {
         <span className="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-zing-300 text-ink-900 text-xs font-extrabold ring-1 ring-zing-400/40">
           {count}
         </span>
+        <Link
+          href="/dashboard/notifications"
+          className="text-x text-brand-600 hover:text-brand-800 font-medium"
+        >
+          مشاهده همه
+        </Link>
       </div>
 
       {items.length === 0 ? (

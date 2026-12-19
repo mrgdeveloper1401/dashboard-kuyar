@@ -14,8 +14,8 @@ export async function GET(request: Request) {
     const res = await fetch(`${baseUrl}/notification/notifications`, {
       headers: { Authorization: authHeader },
     });
-    console.log(res);
-    
+    if (res.status === 401)
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     return NextResponse.json(await res.json());
   } catch (error) {
     return NextResponse.json({ error: "Failed to fetch" }, { status: 500 });
