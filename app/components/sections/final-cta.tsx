@@ -23,7 +23,7 @@ export function FinalCta() {
               همین الان ثبت‌نام کن و به هزاران همسایه‌ای بپیوند که با کوی یار
               محله‌شون رو هوشمندتر کردن.
             </p>
-            <Link href="/auth/register">
+            <Link href="/login">
               <Button
                 size="lg"
                 className="bg-ink-900 text-zing-200 hover:bg-ink-800 shadow-lg font-bold"

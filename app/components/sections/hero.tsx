@@ -37,7 +37,7 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-8">
-              <Link href="/auth/register">
+              <Link href="/login">
                 <Button
                   size="lg"
                   className="w-full sm:w-auto bg-zing-300 text-ink-900 hover:bg-zing-400 shadow-zing font-bold"
@@ -81,9 +81,9 @@ export function Hero() {
                 <p className="font-display font-bold text-2xl">
                   محله‌ای برای همه
                 </p>
-                <p className="text-sm opacity-80 mt-2">
+                {/* <p className="text-sm opacity-80 mt-2">
                   تصویر/illustration اصلی اینجا قرار می‌گیرد
-                </p>
+                </p> */}
               </div>
             </div>
 
