@@ -9,6 +9,8 @@ type Props = {
   onChange: (value: string) => void;
   inputClass?: string;
   required?: boolean;
+  disabled?: boolean;   // ← اضافه شد
+  title?: string;       // ← اضافه شد
 };
 
 export function CitySelect({
@@ -17,6 +19,8 @@ export function CitySelect({
   onChange,
   inputClass,
   required,
+  disabled,
+  title,
 }: Props) {
   return (
     <select
@@ -24,6 +28,8 @@ export function CitySelect({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       className={inputClass}
+      disabled={disabled}
+      title={title}
     >
       <option value="">— انتخاب شهر —</option>
       {cities.map((c) => (

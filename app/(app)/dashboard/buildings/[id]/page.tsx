@@ -17,6 +17,7 @@ import { buildingApi } from "@/app/lib/building";
 import { Button } from "@/app/components/ui/button";
 import { DeleteBuildingButton } from "@/app/components/building/delete-building-button";
 import { getCityById } from "@/app/lib/location";
+import { VerifyBuildingButton } from "@/app/components/building/verify-building-button";
 
 export default async function BuildingDetailPage({
   params,
@@ -52,6 +53,9 @@ export default async function BuildingDetailPage({
         </Link>
 
         <div className="flex items-center gap-2">
+          {!building.is_accept && <VerifyBuildingButton id={building.id} />}
+
+          {/* edit button */}
           <Link href={`/dashboard/buildings/${building.id}/edit`}>
             <Button variant="ghost" size="sm">
               <Pencil className="size-4" />

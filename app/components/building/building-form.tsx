@@ -112,7 +112,13 @@ export function BuildingForm({ mode, initial, cities }: Props) {
             onChange={(e) => set("name", e.target.value)}
             className={inputClass}
             placeholder="مثلاً برج آرامش"
+            disabled={initial?.is_accept === true}
           />
+          {initial?.is_accept && (
+            <span className="block text-[11px] text-ink-400 mt-1">
+              ساختمان تأیید شده است؛ نام ساختمان قابل ویرایش نیست.
+            </span>
+          )}
         </Field>
 
         <Field label="شهر *">
@@ -121,18 +127,40 @@ export function BuildingForm({ mode, initial, cities }: Props) {
             value={form.city_id}
             onChange={(v) => set("city_id", v)}
             inputClass={inputClass}
+            disabled={initial?.is_accept === true}
+            title={
+              initial?.is_accept
+                ? "ساختمان تأیید شده است و شهر قابل ویرایش نیست"
+                : undefined
+            }
             required
           />
+          {initial?.is_accept && (
+            <span className="block text-[11px] text-ink-400 mt-1">
+              ساختمان تأیید شده است؛ شهر قابل ویرایش نیست.
+            </span>
+          )}
         </Field>
 
         <Field label="کد پستی">
           <input
             maxLength={20}
             value={form.postal_code}
+            disabled={initial?.is_accept === true}
             onChange={(e) => set("postal_code", e.target.value)}
             className={inputClass}
             placeholder="۱۰ رقم"
+            title={
+              initial?.is_accept
+                ? "ساختمان تأیید شده است و کد پستی قابل ویرایش نیست"
+                : undefined
+            }
           />
+          {initial?.is_accept && (
+            <span className="block text-[11px] text-ink-400 mt-1">
+              ساختمان تأیید شده است؛ کد پستی قابل ویرایش نیست.
+            </span>
+          )}
         </Field>
 
         <Field label="آدرس *" className="sm:col-span-2">
@@ -143,7 +171,18 @@ export function BuildingForm({ mode, initial, cities }: Props) {
             onChange={(e) => set("address", e.target.value)}
             className={inputClass}
             placeholder="خیابان، پلاک، واحد"
+            disabled={initial?.is_accept === true}
+            title={
+              initial?.is_accept
+                ? "ساختمان تایید شده و ادرس قابل ویرایش نیست"
+                : undefined
+            }
           />
+          {initial?.is_accept && (
+            <span className="block text-[11px] text-ink-400 mt-1">
+              ساختمان تأیید شده است؛ آدرس قابل ویرایش نیست.
+            </span>
+          )}
         </Field>
 
         {/* <Field label="عرض جغرافیایی">
@@ -172,7 +211,13 @@ export function BuildingForm({ mode, initial, cities }: Props) {
             value={form.total_floors}
             onChange={(e) => set("total_floors", e.target.value)}
             className={inputClass}
+            disabled={initial?.is_accept === true}
           />
+          {initial?.is_accept && (
+            <span className="block text-[11px] text-ink-400 mt-1">
+              ساختمان تأیید شده است؛ تعداد طبقات قابل ویرایش نیست.
+            </span>
+          )}
         </Field>
 
         <Field label="تعداد واحدها *">
@@ -183,7 +228,13 @@ export function BuildingForm({ mode, initial, cities }: Props) {
             value={form.total_units}
             onChange={(e) => set("total_units", e.target.value)}
             className={inputClass}
+            disabled={initial?.is_accept === true}
           />
+          {initial?.is_accept && (
+            <span className="block text-[11px] text-ink-400 mt-1">
+              ساختمان تأیید شده است؛ تعداد واخدها قابل ویرایش نیست.
+            </span>
+          )}
         </Field>
 
         <Field label="قوانین ساختمان" className="sm:col-span-2">
