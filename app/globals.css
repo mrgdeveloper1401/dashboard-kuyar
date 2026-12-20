@@ -3,7 +3,8 @@
 
 @theme inline {
   /* ─── Fonts ─── */
-  --font-sans: var(--font-dana), "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-dana), "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-estedad), "Vazirmatn", sans-serif;
 
   /* ─── Brand (نگاشت به متغیرهای داینامیک) ─── */
@@ -44,7 +45,7 @@
   --color-zing-50: #f0fdf4;
   --color-zing-100: #dcfce7;
   --color-zing-200: #bbf7d0;
-  --color-zing-300: #43B07C; /* جایگزین رنگ نئونی قبلی */
+  --color-zing-300: #43b07c; /* جایگزین رنگ نئونی قبلی */
   --color-zing-400: #359a6a;
   --color-zing-500: #2e865a;
   --color-zing-600: #26704a;
@@ -67,6 +68,15 @@
   --shadow-md: 0 4px 16px rgba(7, 58, 72, 0.08);
   --shadow-lg: 0 12px 32px rgba(7, 58, 72, 0.12);
   --shadow-zing: 0 8px 24px rgba(67, 176, 124, 0.35);
+
+  /* ─── Surface & Background (این‌ها جا افتاده بودن) ─── */
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-bg: var(--bg);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-strong: var(--text-strong);
+  --color-text-muted: var(--text-muted);
 }
 
 /* =========================================
@@ -79,11 +89,11 @@
   --brand-200: #bbf7d0;
   --brand-300: #86efac;
   --brand-400: #5bc791; /* از پالت دوم */
-  --brand-500: #43B07C; /* رنگ اصلی سبز */
+  --brand-500: #43b07c; /* رنگ اصلی سبز */
   --brand-600: #359a6a; /* هاور */
   --brand-700: #2e865a;
   --brand-800: #26704a;
-  --brand-900: #073A48; /* آبی نفتی تیره برای تاکیدات */
+  --brand-900: #073a48; /* آبی نفتی تیره برای تاکیدات */
 
   /* رنگ‌های خنثی (Ink) - هماهنگ با آبی نفتی */
   --ink-50: #f8fafb;
@@ -95,14 +105,14 @@
   --ink-600: #3d6872;
   --ink-700: #2a4f57;
   --ink-800: #173b42;
-  --ink-900: #073A48;
+  --ink-900: #073a48;
 
   /* پس‌زمینه‌ها */
   --bg: #f8fafb;
   --surface: #ffffff;
   --surface-2: #eef4f5;
   --border: #d9e6e8;
-  --text-strong: #073A48;
+  --text-strong: #073a48;
   --text: #2a4f57;
   --text-muted: #5f8790;
 
@@ -118,12 +128,12 @@
    ========================================= */
 html.dark {
   /* رنگ‌های برند در حالت تیره */
-  --brand-50: #073A48;
+  --brand-50: #073a48;
   --brand-100: #0a4a5c;
   --brand-200: #0d5a70;
   --brand-300: #1a7a8a;
   --brand-400: #5bc791;
-  --brand-500: #43B07C;
+  --brand-500: #43b07c;
   --brand-600: #359a6a;
   --brand-700: #2e865a;
   --brand-800: #26704a;
@@ -131,7 +141,7 @@ html.dark {
 
   /* رنگ‌های خنثی (Ink) در حالت تیره */
   --ink-50: #041e25;
-  --ink-100: #073A48;
+  --ink-100: #073a48;
   --ink-200: #0a4a5c;
   --ink-300: #0d5a70;
   --ink-400: #1a7a8a;
@@ -143,7 +153,7 @@ html.dark {
 
   /* پس‌زمینه‌ها */
   --bg: #041e25;
-  --surface: #073A48;
+  --surface: #073a48;
   --surface-2: #0a4a5c;
   --border: rgba(67, 176, 124, 0.3);
   --text-strong: #f0fdf4;
@@ -151,7 +161,7 @@ html.dark {
   --text-muted: rgba(240, 253, 244, 0.4);
 
   /* رنگ جیغ در حالت تیره */
-  --bg-zing: #43B07C;
+  --bg-zing: #43b07c;
   --bg-zing-soft: #0a4a5c;
 
   color-scheme: dark;
@@ -177,16 +187,27 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
   line-height: 1.25;
   color: var(--text-strong);
   font-weight: 700;
 }
 
-h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; }
-h2 { font-size: clamp(26px, 3.5vw, 36px); }
-h3 { font-size: 22px; font-weight: 600; }
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+}
+h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+}
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
 
 /* ─── Focus ring (دسترسی‌پذیری) ─── */
 :focus-visible {
@@ -202,17 +223,30 @@ h3 { font-size: 22px; font-weight: 600; }
 }
 
 /* Custom scrollbar */
-::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--ink-100); }
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink-100);
+}
 ::-webkit-scrollbar-thumb {
   background: var(--ink-300);
   border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--ink-400); }
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-400);
+}
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in {
@@ -240,8 +274,14 @@ h3 { font-size: 22px; font-weight: 600; }
   color: #ffffff;
 }
 
-.text-zing { color: var(--brand-600); }
+.text-zing {
+  color: var(--brand-600);
+}
 
-.border-zing { border-color: var(--brand-400); }
+.border-zing {
+  border-color: var(--brand-400);
+}
 
-.shadow-zing { box-shadow: var(--shadow-zing); }
+.shadow-zing {
+  box-shadow: var(--shadow-zing);
+}

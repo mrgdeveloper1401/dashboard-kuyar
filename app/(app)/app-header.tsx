@@ -29,7 +29,7 @@ import { clearAuthCookies } from "../actions/auth-actions";
 
 const nav = [
   { href: "/dashboard", label: "پنل", icon: LayoutDashboard },
-  { href: "/neighbors", label: "همسایه‌ها", icon: Users },
+  { href: "/dashboard/building", label: "ساختمان", icon: Users },
   { href: "/services", label: "خدمات", icon: Wrench },
   { href: "/messages", label: "پیام‌ها", icon: MessageCircle },
   { href: "/profile", label: "پروفایل", icon: UserIcon },

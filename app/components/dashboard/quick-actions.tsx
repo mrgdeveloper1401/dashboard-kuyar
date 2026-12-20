@@ -20,19 +20,58 @@ interface Action {
 }
 
 const actions: Action[] = [
-  { href: "/verify", label: "احراز هویت", description: "کد ملی خود را تأیید کنید", icon: ShieldCheck, tone: "brand" },
-  { href: "/profile", label: "پروفایل من", description: "مشاهده و ویرایش اطلاعات", icon: User, tone: "brand" },
-  { href: "/reset-password", label: "تغییر رمز عبور", description: "رمز عبور خود را به‌روز کنید", icon: KeyRound, tone: "accent" },
-  { href: "#", label: "همسایه‌ها", description: "به‌زودی...", icon: Users, tone: "zing" },
-  { href: "#", label: "خدمات", description: "به‌زودی...", icon: Wrench, tone: "zing" },
-  { href: "#", label: "پیام‌ها", description: "به‌زودی...", icon: MessageCircle, tone: "zing" },
+  {
+    href: "/verify",
+    label: "احراز هویت",
+    description: "کد ملی خود را تأیید کنید",
+    icon: ShieldCheck,
+    tone: "brand",
+  },
+  {
+    href: "/profile",
+    label: "پروفایل من",
+    description: "مشاهده و ویرایش اطلاعات",
+    icon: User,
+    tone: "brand",
+  },
+  {
+    href: "/reset-password",
+    label: "تغییر رمز عبور",
+    description: "رمز عبور خود را به‌روز کنید",
+    icon: KeyRound,
+    tone: "accent",
+  },
+  {
+    href: "/dashboard/buildings",
+    label: "ساختمان",
+    description: "مدیریت ساختمان",
+    icon: Users,
+    tone: "zing",
+  },
+  {
+    href: "#",
+    label: "خدمات",
+    description: "به‌زودی...",
+    icon: Wrench,
+    tone: "zing",
+  },
+  {
+    href: "#",
+    label: "پیام‌ها",
+    description: "به‌زودی...",
+    icon: MessageCircle,
+    tone: "zing",
+  },
 ];
 
 const toneClasses = {
-  brand: "bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white",
-  accent: "bg-accent-50 text-accent-700 group-hover:bg-accent-500 group-hover:text-ink-900",
+  brand:
+    "bg-brand-50 text-brand-600 group-hover:bg-brand-500 group-hover:text-white",
+  accent:
+    "bg-accent-50 text-accent-700 group-hover:bg-accent-500 group-hover:text-ink-900",
   zing: "bg-zing-200 text-brand-800 group-hover:bg-zing-300 group-hover:text-ink-900 group-hover:shadow-zing",
-  danger: "bg-danger/10 text-danger group-hover:bg-danger group-hover:text-white",
+  danger:
+    "bg-danger/10 text-danger group-hover:bg-danger group-hover:text-white",
 };
 
 export function QuickActions() {
