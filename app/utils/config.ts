@@ -1,5 +1,7 @@
 // app/utils/config.ts
 const backendUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+export const mapApikey = process.env.NEXT_PUBLIC_NESHAN_MAP_API_KEY
+export const mapServiceApiKey = process.env.NEXT_PUBLIC_NESHAN_SERVICE_API_KEY
 
 export const baseUrl = backendUrl;
 

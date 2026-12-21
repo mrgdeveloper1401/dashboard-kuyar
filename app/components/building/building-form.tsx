@@ -11,6 +11,7 @@ import {
   BuildingDetailOut,
   BuildingUpdateIn,
 } from "@/app/types/building.type";
+import { LatLng, MapPicker } from "../map/MapPicker";
 
 const inputClass =
   "w-full rounded-md border border-ink-200 bg-surface px-3 py-2 text-sm text-ink-900 outline-none transition-colors placeholder:text-ink-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 disabled:opacity-50";
@@ -38,6 +39,22 @@ export function BuildingForm({ mode, initial, cities }: Props) {
     rules_text: initial?.rules_text ?? "",
   });
 
+  const location: LatLng | null =
+    form.latitude && form.longitude
+      ? {
+          latitude: Number(form.latitude),
+          longitude: Number(form.longitude),
+        }
+      : null;
+
+  function handleLocationChange(coords: LatLng) {
+    setForm((f) => ({
+      ...f,
+      latitude: String(coords.latitude),
+      longitude: String(coords.longitude),
+    }));
+  }
+
   const set = (key: keyof typeof form, value: string) =>
     setForm((f) => ({ ...f, [key]: value }));
 
@@ -45,6 +62,12 @@ export function BuildingForm({ mode, initial, cities }: Props) {
     e.preventDefault();
     setError(null);
     setLoading(true);
+
+    if (!form.latitude || !form.longitude) {
+      setError("لطفاً موقعیت ساختمان را روی نقشه انتخاب کنید");
+      setLoading(false);
+      return;
+    }
 
     try {
       const payload: BuildingCreateIn = {
@@ -182,6 +205,42 @@ export function BuildingForm({ mode, initial, cities }: Props) {
             <span className="block text-[11px] text-ink-400 mt-1">
               ساختمان تأیید شده است؛ آدرس قابل ویرایش نیست.
             </span>
+          )}
+        </Field>
+
+        <Field label="موقعیت ساختمان روی نقشه" className="sm:col-span-2">
+          <MapPicker
+            value={location}
+            onChange={handleLocationChange}
+            disabled={initial?.is_accept === true}
+          />
+
+          <div className="flex items-center justify-between mt-2 text-xs text-ink-500">
+            <div className="flex items-center gap-4">
+              <span>عرض: {form.latitude || "—"}</span>
+              <span>طول: {form.longitude || "—"}</span>
+            </div>
+            {location && initial?.is_accept !== true && (
+              <button
+                type="button"
+                onClick={() =>
+                  setForm((f) => ({ ...f, latitude: "", longitude: "" }))
+                }
+                className="text-red-600 hover:underline"
+              >
+                پاک کردن موقعیت
+              </button>
+            )}
+          </div>
+
+          {initial?.is_accept ? (
+            <span className="block text-[11px] text-ink-400 mt-1">
+              ساختمان تأیید شده است؛ موقعیت روی نقشه قابل ویرایش نیست.
+            </span>
+          ) : (
+            <p className="text-[11px] text-ink-400 mt-1">
+              روی نقشه کلیک کنید تا موقعیت ساختمان انتخاب شود.
+            </p>
           )}
         </Field>
 
