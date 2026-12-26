@@ -31,7 +31,7 @@ const nav = [
   { href: "/dashboard", label: "پنل", icon: LayoutDashboard },
   { href: "/dashboard/building", label: "ساختمان", icon: Users },
   { href: "/services", label: "خدمات", icon: Wrench },
-  { href: "/messages", label: "پیام‌ها", icon: MessageCircle },
+  { href: "/dashboard/tickets", label: "تیکت ها", icon: MessageCircle },
   { href: "/profile", label: "پروفایل", icon: UserIcon },
 ];
 
